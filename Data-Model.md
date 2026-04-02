@@ -1,7 +1,6 @@
 Aludel stores prompts, executions, evaluations, and provider configuration in PostgreSQL. The schema stays structured where clarity matters and turns to JSONB where the work demands a more flexible vessel.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/c35ce233-a568-438c-a3fa-b23bc7ba463d" />
-
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/36abc147-f0ac-46cc-8d60-ab4ebbc80baa" />
 
 ## Schema Diagram
 
