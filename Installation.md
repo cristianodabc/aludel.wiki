@@ -1,6 +1,6 @@
 Three deployment modes: standalone, embedded, or Docker.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/90107579-1d91-466a-ba96-20a2bcefc439" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/e928b73c-a155-4250-9afe-b069b5aaab06" />
 
 ## Prerequisites
 
