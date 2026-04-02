@@ -1,6 +1,6 @@
 This is the fastest path from a fresh installation to a repeatable evaluation loop, where a rough prompt is tested, tempered, and measured until it holds its shape.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/68dc2d19-6820-4428-9f0c-68e68e5cf8d2" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/d08c3793-a5b6-403b-bc56-601a6a71afed" />
 
 ```mermaid
 flowchart LR
