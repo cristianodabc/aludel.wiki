@@ -14,9 +14,9 @@ Templates with variable interpolation executed across multiple LLM providers.
 
 ```elixir
 Aludel.Prompts.create_prompt(%{
-  name: "Code Reviewer",
-  template: "Review this {{language}} code:\n\n{{code}}",
-  tags: ["code-review", "security"]
+  name: "Gandalf's Light",
+  template: "{{language}}! Speak, friend, and enter:\n\n{{code}}",
+  tags: ["you-shall-not-pass", "fellowship"]
 })
 ```
 
