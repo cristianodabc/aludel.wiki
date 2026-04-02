@@ -1,5 +1,8 @@
 Aludel is arranged as a disciplined workshop: LiveView at the surface, contexts as the hands of the craft, and behaviour-based interfaces where the system meets outside forces.
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/e18d93ba-0878-4468-b3e1-14575c647c58" />
+
+
 ## System Overview
 
 ```mermaid
