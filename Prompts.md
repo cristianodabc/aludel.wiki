@@ -1,5 +1,7 @@
 Templates with variable interpolation executed across multiple LLM providers.
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/0912e192-20cf-4f89-a7bd-98ad5dedb048" />
+
 ## Structure
 
 - **name** - String identifier
