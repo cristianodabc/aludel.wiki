@@ -1,5 +1,3 @@
-# Installation
-
 Three deployment modes: standalone, embedded, or Docker.
 
 ## Prerequisites
