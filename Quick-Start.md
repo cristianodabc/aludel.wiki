@@ -1,5 +1,3 @@
-# Quick Start
-
 This is the fastest path from a fresh installation to a repeatable evaluation loop, where a rough prompt is tested, tempered, and measured until it holds its shape.
 
 ```mermaid
