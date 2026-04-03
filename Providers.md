@@ -1,6 +1,6 @@
 Aludel supports cloud and local providers through a shared configuration model, while preserving provider-specific behavior in `config`. Each provider is a different reagent: same apparatus, different temperament.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/901acbb7-8da1-4969-947e-f6ab502a3dcb" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/4b47a8c5-594e-4cf4-b66a-d9cb7487d45e" />
 
 ## Comparison
 
