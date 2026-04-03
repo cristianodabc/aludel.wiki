@@ -1,91 +1,99 @@
-Aludel stores prompts, executions, evaluations, and provider configuration in PostgreSQL. The schema stays structured where clarity matters and turns to JSONB where the work demands a more flexible vessel.
-
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/36abc147-f0ac-46cc-8d60-ab4ebbc80baa" />
+Aludel stores prompts, executions, evaluations, projects, and provider configuration in PostgreSQL. The relational shape stays explicit where lineage and consistency matter, while JSON-like payloads remain flexible for assertions, variable values, and run output.
 
 ## Schema Diagram
 
 ```mermaid
 erDiagram
-    projects ||--o{ prompts : contains
-    projects ||--o{ suites : organizes
+    projects ||--o{ prompts : groups
+    projects ||--o{ suites : groups
     prompts ||--o{ prompt_versions : snapshots
-    prompts ||--o{ runs : executes
-    prompts ||--o{ suites : validates
+    prompt_versions ||--o{ runs : executes
     runs ||--o{ run_results : produces
+    prompts ||--o{ suites : validates
+    suites ||--o{ test_cases : includes
+    test_cases ||--o{ test_case_documents : attaches
+    suites ||--o{ suite_runs : records
+    prompt_versions ||--o{ suite_runs : evaluates
     providers ||--o{ run_results : powers
     providers ||--o{ suite_runs : evaluates_with
-    suites ||--o{ test_cases : includes
-    suites ||--o{ suite_runs : records
-    test_cases ||--o{ test_case_documents : attaches
 
     projects {
         id id
         string name
-        string description
+        string type
+        datetime inserted_at
+        datetime updated_at
     }
 
     prompts {
         id id
-        id project_id
         string name
-        string template
-        string tags
-        integer current_version
+        string description
+        string[] tags
+        id project_id
+        datetime inserted_at
+        datetime updated_at
     }
 
     prompt_versions {
         id id
         id prompt_id
-        integer version_number
+        integer version
         string template
+        string[] variables
         datetime inserted_at
     }
 
     runs {
         id id
-        id prompt_id
         id prompt_version_id
+        string name
         json variable_values
-        string status
-        datetime executed_at
+        datetime inserted_at
+        datetime updated_at
     }
 
     run_results {
         id id
         id run_id
         id provider_id
-        string response
+        string output
+        integer input_tokens
+        integer output_tokens
         integer latency_ms
-        integer tokens_input
-        integer tokens_output
-        decimal cost_usd
+        float cost_usd
+        string status
         string error
+        datetime inserted_at
+        datetime updated_at
     }
 
     providers {
         id id
         string name
-        string provider_type
+        string provider
         string model
-        string api_endpoint
         json config
-        boolean enabled
+        datetime inserted_at
+        datetime updated_at
     }
 
     suites {
         id id
+        string name
         id prompt_id
         id project_id
-        string name
-        string description
+        datetime inserted_at
+        datetime updated_at
     }
 
     test_cases {
         id id
         id suite_id
-        string name
         json variable_values
         json assertions
+        datetime inserted_at
+        datetime updated_at
     }
 
     test_case_documents {
@@ -93,136 +101,172 @@ erDiagram
         id test_case_id
         string filename
         string content_type
-        string file_path
-        integer file_size
+        binary data
+        integer size_bytes
+        datetime inserted_at
+        datetime updated_at
     }
 
     suite_runs {
         id id
         id suite_id
+        id prompt_version_id
         id provider_id
-        string status
-        integer passed_count
-        integer failed_count
-        integer total_latency_ms
-        decimal total_cost_usd
-        datetime executed_at
+        json[] results
+        integer passed
+        integer failed
+        decimal avg_cost_usd
+        integer avg_latency_ms
+        datetime inserted_at
+        datetime updated_at
     }
 ```
 
 ## Core Entities
 
-### providers
+### projects
 
 ```elixir
-field :provider_type, :string  # "openai", "anthropic", "ollama"
-field :model, :string
-field :config, :map            # JSONB
-field :enabled, :boolean
+field :name, :string
+field :type, Ecto.Enum, values: [:prompt, :suite]
 ```
 
-Provider-specific settings are stored in JSONB, for example `%{temperature: 0.7, max_tokens: 1000}`.
+Projects are typed containers. Prompt pages create and show `:prompt` projects. Suite pages create and show `:suite` projects. Both prompt and suite `project_id` references are optional, and deleting a project nilifies those references rather than cascading deletion.
 
 ### prompts
 
 ```elixir
-field :template, :string        # "Summarize {{article}}"
-field :tags, {:array, :string}  # ["summarization"]
+field :name, :string
+field :description, :string
+field :tags, {:array, :string}
+field :template, :string, virtual: true
 belongs_to :project
+has_many :versions, PromptVersion
 ```
+
+The prompt record is the stable container. The editable prompt body lives in `prompt_versions`, not directly on the `prompts` table.
 
 ### prompt_versions
 
-Immutable snapshots. Each `update_prompt/2` creates a new version record, preserving the lineage of the prompt instead of overwriting its past.
-
 ```elixir
-field :version_number, :integer
+field :version, :integer
 field :template, :string
+field :variables, {:array, :string}
 belongs_to :prompt
 ```
+
+Prompt versions are immutable snapshots. Each new template revision is stored as a fresh row, preserving prompt history and enabling evolution analysis across versions.
 
 ### runs
 
 ```elixir
-field :variable_values, :map  # JSONB: {"article": "..."}
-field :status, :string        # "pending", "running", "completed"
-belongs_to :prompt
+field :name, :string
+field :variable_values, :map
 belongs_to :prompt_version
+has_many :run_results, RunResult
 ```
+
+A run executes a specific prompt version with a set of variable substitutions across one or more providers.
 
 ### run_results
 
 ```elixir
-field :response, :string
+field :output, :string
+field :input_tokens, :integer
+field :output_tokens, :integer
 field :latency_ms, :integer
-field :tokens_input, :integer
-field :tokens_output, :integer
-field :cost_usd, :decimal
+field :cost_usd, :float
+field :status, Ecto.Enum, values: [:pending, :streaming, :completed, :error]
+field :error, :string
 belongs_to :run
 belongs_to :provider
 ```
 
-Estimated cost formula:
+Each run result captures provider-specific output plus execution metrics.
 
-```text
-(tokens_input / 1000 * input_price) + (tokens_output / 1000 * output_price)
+### providers
+
+```elixir
+field :name, :string
+field :provider, Ecto.Enum, values: [:openai, :anthropic, :ollama]
+field :model, :string
+field :config, :map
 ```
+
+Provider-specific settings such as API keys, temperature, and token limits are stored in the `config` map.
 
 ### suites
 
 ```elixir
 field :name, :string
-field :description, :string
 belongs_to :prompt
-belongs_to :project  # optional - organizes suites into projects
+belongs_to :project
+has_many :test_cases, TestCase
+has_many :suite_runs, SuiteRun
 ```
 
-Suites can optionally belong to a project for organizational purposes. When a project is deleted, the `project_id` is set to `nil` (not cascade delete).
+Suites validate a single prompt across many scenarios. Like prompts, they can optionally belong to a typed project, but only to a `:suite` project from the UI.
 
 ### test_cases
 
 ```elixir
-field :variable_values, :map       # JSONB
-field :assertions, {:array, :map}  # JSONB array
+field :variable_values, :map
+field :assertions, {:array, :map}
 belongs_to :suite
+has_many :documents, TestCaseDocument
 ```
 
-Assertion types: `contains`, `regex`, `exact_match`, `json_field`
+Supported assertion types include `contains`, `not_contains`, `regex`, `exact_match`, and `json_field`.
 
 ### test_case_documents
 
-Supported attachments include PDFs, images (`.jpg`, `.png`), and text-like files (`.txt`, `.csv`, `.json`).
+```elixir
+field :filename, :string
+field :content_type, :string
+field :data, :binary
+field :size_bytes, :integer
+belongs_to :test_case
+```
+
+Documents are stored directly in the database and can be attached to test cases to support richer evaluation inputs.
 
 ### suite_runs
 
 ```elixir
-field :passed_count, :integer
-field :failed_count, :integer
-field :total_latency_ms, :integer
-field :total_cost_usd, :decimal
+field :results, {:array, :map}
+field :passed, :integer
+field :failed, :integer
+field :avg_cost_usd, :decimal
+field :avg_latency_ms, :integer
 belongs_to :suite
+belongs_to :prompt_version
 belongs_to :provider
 ```
 
+Suite runs record the aggregate result of executing every test case in a suite against a specific prompt version and provider.
+
 ## Storage Characteristics
 
-- JSONB fields keep provider config, variable payloads, and assertions flexible
-- Composite indexes support prompt history and provider-result lookups
-- Window functions power percentile metrics such as P50 and P95 latency
-- Cascading deletes keep prompt-related data consistent across versions, runs, and suites
+- Structured tables preserve prompt lineage, suite history, and provider associations.
+- Flexible fields such as `variable_values`, `assertions`, `results`, and provider `config` are stored as map-like JSON data.
+- Prompt-related records cascade where lineage must stay consistent, while project references on prompts and suites are nilified on delete.
+- Prompt versions and suite runs support historical comparison across providers, latency, cost, and pass rates.
 
 ## Query Examples
 
 ```elixir
-# Prompt with latest version
+# Prompt with latest version first
 Prompt
 |> Repo.get!(id)
-|> Repo.preload(versions: from(v in PromptVersion,
-     order_by: [desc: v.version_number], limit: 1))
+|> Repo.preload(versions: from(v in PromptVersion, order_by: [desc: v.version]))
 
-# Run with results
-Run |> Repo.get!(id) |> Repo.preload([results: :provider])
+# Run with provider results
+Run
+|> Repo.get!(id)
+|> Repo.preload(run_results: :provider)
 
-# Evolution metrics
-Aludel.Prompts.Evolution.get_evolution(prompt_id)
+# Suite with prompt and test cases
+Suite
+|> Repo.get!(id)
+|> Repo.preload([:prompt, :test_cases])
 ```

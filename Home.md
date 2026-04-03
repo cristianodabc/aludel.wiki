@@ -17,6 +17,7 @@ flowchart LR
 - Multi-provider prompt execution from one workspace
 - Versioned prompt templates with `{{variable}}` interpolation
 - Repeatable evaluation suites with assertion-based validation
+- Separate typed project groupings for prompts and suites
 - PostgreSQL-backed metrics for latency, tokens, and estimated cost
 
 ## The Workbench
@@ -43,5 +44,5 @@ flowchart LR
 
 ## Community
 
-- [Issues](https://github.com/aludel/aludel/issues)
-- [Discussions](https://github.com/aludel/aludel/discussions)
+- [Issues](https://github.com/ccarvalho-eng/aludel/issues)
+- [Discussions](https://github.com/ccarvalho-eng/aludel/discussions)

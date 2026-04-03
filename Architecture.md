@@ -23,7 +23,8 @@ flowchart LR
 
 | Context | Responsibility |
 |---------|----------------|
-| `Prompts` | Templates, prompt versions, and projects |
+| `Projects` | Typed project containers for prompts and suites |
+| `Prompts` | Prompt records, prompt versions, and evolution metrics |
 | `Runs` | Prompt execution across one or more providers |
 | `Evals` | Test suites, assertions, and evaluation orchestration |
 | `Providers` | Provider configuration and model selection |

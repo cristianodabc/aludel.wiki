@@ -6,18 +6,29 @@ Templates with variable interpolation executed across multiple LLM providers.
 
 - **name** - String identifier
 - **description** - Purpose
-- **template** - Text with `{{variables}}`
 - **tags** - Array of strings (optional)
-- **project_id** - Foreign key (optional)
+- **project_id** - Foreign key to a typed `:prompt` project (optional)
+
+`template` is authored through prompt versions. The prompt itself is the stable container, while each template revision is stored as a separate immutable `PromptVersion`.
 
 ## Creating Prompts
 
 ```elixir
 Aludel.Prompts.create_prompt(%{
   name: "Gandalf's Light",
-  template: "{{language}}! Speak, friend, and enter:\n\n{{code}}",
   tags: ["you-shall-not-pass", "fellowship"]
 })
+
+{:ok, prompt} =
+  Aludel.Prompts.create_prompt(%{
+    name: "Gandalf's Light",
+    tags: ["you-shall-not-pass", "fellowship"]
+  })
+
+Aludel.Prompts.create_prompt_version(
+  prompt,
+  "{{language}}! Speak, friend, and enter:\n\n{{code}}"
+)
 ```
 
 ## Variable Syntax
@@ -43,7 +54,7 @@ Provide variable values as map:
 
 ## Versioning
 
-Edits create immutable versions automatically. Each `update_prompt/2` creates new `PromptVersion` row.
+Edits create immutable versions automatically when the template changes. The current prompt body is always represented by the latest `PromptVersion`, while older versions remain available for comparison.
 
 Version comparison available in **Evolution** tab:
 - Success rate by version
@@ -55,27 +66,29 @@ Version comparison available in **Evolution** tab:
 ```elixir
 # Tags
 tags: ["summarization", "articles"]
-Aludel.Prompts.list_prompts_by_tag("summarization")
 
 # Projects (grouping)
-{:ok, project} = Aludel.Prompts.create_project(%{name: "Marketing"})
+{:ok, project} = Aludel.Projects.create_project(%{name: "Marketing", type: :prompt})
 Aludel.Prompts.create_prompt(%{project_id: project.id, ...})
 ```
+
+Projects are typed. Prompt screens create and display `:prompt` projects, while suite screens use separate `:suite` projects.
 
 ## API Reference
 
 ```elixir
 # CRUD
 create_prompt(attrs)
-update_prompt(prompt, attrs)  # Creates new version
+update_prompt(prompt, attrs)
 delete_prompt(prompt)
 get_prompt!(id)
 list_prompts()
+list_prompts(params)
 
 # Versioning
-list_versions(prompt)
-get_version!(id)
-revert_to_version(prompt, version_id)
+create_prompt_version(prompt, template)
+get_prompt_with_versions!(id)
+get_prompt_version!(id)
 
 # Variables
 extract_variables(template)
