@@ -7,6 +7,7 @@ Aludel stores prompts, executions, evaluations, and provider configuration in Po
 ```mermaid
 erDiagram
     projects ||--o{ prompts : contains
+    projects ||--o{ suites : organizes
     prompts ||--o{ prompt_versions : snapshots
     prompts ||--o{ runs : executes
     prompts ||--o{ suites : validates
@@ -74,6 +75,7 @@ erDiagram
     suites {
         id id
         id prompt_id
+        id project_id
         string name
         string description
     }
@@ -165,6 +167,17 @@ Estimated cost formula:
 ```text
 (tokens_input / 1000 * input_price) + (tokens_output / 1000 * output_price)
 ```
+
+### suites
+
+```elixir
+field :name, :string
+field :description, :string
+belongs_to :prompt
+belongs_to :project  # optional - organizes suites into projects
+```
+
+Suites can optionally belong to a project for organizational purposes. When a project is deleted, the `project_id` is set to `nil` (not cascade delete).
 
 ### test_cases
 
