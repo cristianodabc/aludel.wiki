@@ -136,8 +136,6 @@ These are good candidates for:
 
 ## Strategic Summary
 
-The roadmap now reads as a coherent progression:
-
 1. Refine the immediate UX and trim workflow-heavy LiveViews.
 2. Strengthen execution ownership and platform reliability.
 3. Improve evaluation fidelity, structured scoring, and result inspection.
