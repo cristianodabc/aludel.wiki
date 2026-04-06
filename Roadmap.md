@@ -1,4 +1,4 @@
-Aludel's roadmap follows the current GitHub milestones and open issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth and optimization.
+Aludel's roadmap follows the current GitHub milestones and open issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth, analytics, and optimization.
 
 <img width="400" alt="image" src="https://github.com/user-attachments/assets/b627d660-71d6-4e2c-ad50-5b21f1829680" />
 
@@ -76,6 +76,23 @@ Expected outcome:
 - workflow-level cost and latency tracking
 - richer comparison of real-world LLM application behavior
 
+### [v1.1 Sage](https://github.com/ccarvalho-eng/aludel/milestone/6)
+**The Knowing Deepens**
+
+Focus: decision-oriented analytics and regression visibility.
+
+Open issues:
+- [#78](https://github.com/ccarvalho-eng/aludel/issues/78) rework dashboard stats around rolling windows and period deltas
+- [#81](https://github.com/ccarvalho-eng/aludel/issues/81) add outcome-weighted efficiency metrics
+- [#80](https://github.com/ccarvalho-eng/aludel/issues/80) add version-over-version deltas to prompt evolution
+- [#79](https://github.com/ccarvalho-eng/aludel/issues/79) add regression and stability signals to analytics
+
+Expected outcome:
+- analytics that stay useful after long-term use
+- clearer tradeoff metrics tying quality to cost and latency
+- better visibility into regressions and instability
+- stronger prompt and provider decision support
+
 ### [v1.2 Oracle](https://github.com/ccarvalho-eng/aludel/milestone/7)
 **What Was Hidden, Speaks**
 
@@ -97,7 +114,6 @@ Expected outcome:
 The following milestones exist but currently have no open issues assigned:
 
 - [v0.4 Druid](https://github.com/ccarvalho-eng/aludel/milestone/4)
-- [v1.1 Sage](https://github.com/ccarvalho-eng/aludel/milestone/6)
 - [v2.0 Hierophant](https://github.com/ccarvalho-eng/aludel/milestone/8)
 - [v2.1 Magus](https://github.com/ccarvalho-eng/aludel/milestone/9)
 - [v3.0 Aetherius](https://github.com/ccarvalho-eng/aludel/milestone/10)
@@ -116,4 +132,5 @@ The roadmap now reads as a coherent progression:
 2. Strengthen execution ownership and platform reliability.
 3. Improve evaluation fidelity, structured scoring, and result inspection.
 4. Expand into workflow evaluation.
-5. Build optimization intelligence on top of stronger evaluation primitives.
+5. Make analytics decision-oriented rather than cumulative.
+6. Build optimization intelligence on top of stronger evaluation primitives.
