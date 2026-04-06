@@ -96,25 +96,35 @@ Expected outcome:
 ### [v1.2 Oracle](https://github.com/ccarvalho-eng/aludel/milestone/7)
 **What Was Hidden, Speaks**
 
-Focus: optimization and prompt intelligence after workflow/eval primitives are in place.
+Focus: richer prompt analysis surfaces after analytics and workflow primitives are in place.
 
 Open issues:
-- [#12](https://github.com/ccarvalho-eng/aludel/issues/12) integrate GEPA for prompt evolution and optimization
 - [#76](https://github.com/ccarvalho-eng/aludel/issues/76) export prompt evolution metrics
 - [#74](https://github.com/ccarvalho-eng/aludel/issues/74) add prompt version diff view
 
 Expected outcome:
-- prompt evolution intelligence
 - clearer prompt history analysis and comparison
-- exportable metrics for optimization-oriented workflows
-- a clearer path from testing to systematic improvement
+- exportable metrics for external analysis
+- better visibility into how prompt iterations change outcomes
+
+### [v2.0 Hierophant](https://github.com/ccarvalho-eng/aludel/milestone/8)
+**The Sacred Patterns Revealed**
+
+Focus: optimization and recommendation systems built on top of mature evaluation and analytics.
+
+Open issues:
+- [#12](https://github.com/ccarvalho-eng/aludel/issues/12) integrate GEPA for prompt evolution and optimization
+
+Expected outcome:
+- prompt evolution intelligence
+- optimization-oriented workflows on top of trusted evaluation history
+- a clearer path from measurement to automated improvement
 
 ## Unassigned Future Milestones
 
 The following milestones exist but currently have no open issues assigned:
 
 - [v0.4 Druid](https://github.com/ccarvalho-eng/aludel/milestone/4)
-- [v2.0 Hierophant](https://github.com/ccarvalho-eng/aludel/milestone/8)
 - [v2.1 Magus](https://github.com/ccarvalho-eng/aludel/milestone/9)
 - [v3.0 Aetherius](https://github.com/ccarvalho-eng/aludel/milestone/10)
 
@@ -133,4 +143,5 @@ The roadmap now reads as a coherent progression:
 3. Improve evaluation fidelity, structured scoring, and result inspection.
 4. Expand into workflow evaluation.
 5. Make analytics decision-oriented rather than cumulative.
-6. Build optimization intelligence on top of stronger evaluation primitives.
+6. Improve prompt analysis and comparison surfaces.
+7. Build optimization intelligence on top of mature evaluation primitives.
