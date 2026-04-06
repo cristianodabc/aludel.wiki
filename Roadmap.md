@@ -1,5 +1,7 @@
 Aludel's roadmap follows the current GitHub milestones and open issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth and optimization.
 
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/b627d660-71d6-4e2c-ad50-5b21f1829680" />
+
 ## Milestone Overview
 
 ### [v0.1 Apprentice](https://github.com/ccarvalho-eng/aludel/milestone/1)
