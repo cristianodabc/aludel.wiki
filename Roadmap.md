@@ -1,0 +1,110 @@
+Aludel's roadmap follows the current GitHub milestones and open issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth and optimization.
+
+## Milestone Overview
+
+### [v0.1 Apprentice](https://github.com/ccarvalho-eng/aludel/milestone/1)
+**The Cauldron Awakens**  
+Due: April 13, 2026
+
+Focus: immediate workflow cleanup and provider UX polish.
+
+Open issues:
+- [#59](https://github.com/ccarvalho-eng/aludel/issues/59) extract suite editor workflow out of `SuiteLive.Show`
+- [#58](https://github.com/ccarvalho-eng/aludel/issues/58) apply prompt search and tag filters before pagination
+- [#30](https://github.com/ccarvalho-eng/aludel/issues/30) implement custom select dropdown component
+- [#11](https://github.com/ccarvalho-eng/aludel/issues/11) auto-populate model dropdown based on selected provider
+
+Expected outcome:
+- cleaner suite and prompt management flows
+- less LiveView complexity in the editor surface
+- lower-friction provider configuration
+- a more polished first-use experience
+
+### [v0.2 Herbalist](https://github.com/ccarvalho-eng/aludel/milestone/2)
+**Roots of the Ancient Grove**
+
+Focus: architecture, supervision, run execution, and platform reliability.
+
+Open issues:
+- [#61](https://github.com/ccarvalho-eng/aludel/issues/61) architecture: introduce application-service boundaries and thin LiveViews
+- [#60](https://github.com/ccarvalho-eng/aludel/issues/60) move run execution orchestration into a supervised application service
+- [#62](https://github.com/ccarvalho-eng/aludel/issues/62) model explicit run execution states and transitions
+- [#51](https://github.com/ccarvalho-eng/aludel/issues/51) optimize LiveView run updates with selective fetching
+- [#50](https://github.com/ccarvalho-eng/aludel/issues/50) make LLM request concurrency configurable
+- [#44](https://github.com/ccarvalho-eng/aludel/issues/44) retry individual test cases
+- [#31](https://github.com/ccarvalho-eng/aludel/issues/31) default pricing with override support
+- [#72](https://github.com/ccarvalho-eng/aludel/issues/72) add Gemini provider support
+- [#28](https://github.com/ccarvalho-eng/aludel/issues/28) custom storage backends for test case documents
+
+Expected outcome:
+- clearer application boundaries
+- supervised and explicit execution ownership
+- better UI feedback for long-running work
+- expanded core provider coverage
+- stronger production-readiness for pricing and document storage
+
+### [v0.3 Alchemist](https://github.com/ccarvalho-eng/aludel/milestone/3)
+**The Transmutation Begins**
+
+Focus: richer evaluation fidelity.
+
+Open issues:
+- [#69](https://github.com/ccarvalho-eng/aludel/issues/69) embedded app callback execution for high-fidelity evals
+- [#43](https://github.com/ccarvalho-eng/aludel/issues/43) deep comparison scoring for structured output assertions
+
+Expected outcome:
+- high-fidelity evals against real host-app execution paths
+- better scoring for structured outputs
+- stronger signal for prompt and provider comparison
+
+### [v1.0 Archdruid](https://github.com/ccarvalho-eng/aludel/milestone/5)
+**The Great Work is Done**
+
+Focus: first-class workflow evaluation.
+
+Open issues:
+- [#42](https://github.com/ccarvalho-eng/aludel/issues/42) workflow evaluation support
+
+Expected outcome:
+- multi-step workflow test cases
+- workflow-level cost and latency tracking
+- richer comparison of real-world LLM application behavior
+
+### [v1.2 Oracle](https://github.com/ccarvalho-eng/aludel/milestone/7)
+**What Was Hidden, Speaks**
+
+Focus: optimization and prompt intelligence after workflow/eval primitives are in place.
+
+Open issues:
+- [#12](https://github.com/ccarvalho-eng/aludel/issues/12) integrate GEPA for prompt evolution and optimization
+
+Expected outcome:
+- prompt evolution intelligence
+- optimization-oriented workflows on top of existing evaluation history
+- a clearer path from testing to systematic improvement
+
+## Unassigned Future Milestones
+
+The following milestones exist but currently have no open issues assigned:
+
+- [v0.4 Druid](https://github.com/ccarvalho-eng/aludel/milestone/4)
+- [v1.1 Sage](https://github.com/ccarvalho-eng/aludel/milestone/6)
+- [v2.0 Hierophant](https://github.com/ccarvalho-eng/aludel/milestone/8)
+- [v2.1 Magus](https://github.com/ccarvalho-eng/aludel/milestone/9)
+- [v3.0 Aetherius](https://github.com/ccarvalho-eng/aludel/milestone/10)
+
+These are good candidates for:
+- polish and consolidation
+- platform scale features
+- advanced workflow orchestration
+- long-horizon optimization and recommendation systems
+
+## Strategic Summary
+
+The roadmap now reads as a coherent progression:
+
+1. Refine the immediate UX and trim workflow-heavy LiveViews.
+2. Strengthen execution ownership and platform reliability.
+3. Improve evaluation fidelity and scoring.
+4. Expand into workflow evaluation.
+5. Build optimization intelligence on top of stronger evaluation primitives.

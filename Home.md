@@ -33,6 +33,7 @@ flowchart LR
 - [Architecture](./Architecture) - The chambers, conduits, and execution flow beneath the surface
 - [Data Model](./Data-Model) - Core entities, relationships, and storage choices
 - [Prompts](./Prompts) - Template syntax, versioning, and the prompt lifecycle
+- [Roadmap](./Roadmap) - Milestones, priorities, and the next stages of the workbench
 
 ## Suggested Path
 
