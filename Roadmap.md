@@ -48,16 +48,20 @@ Expected outcome:
 ### [v0.3 Alchemist](https://github.com/ccarvalho-eng/aludel/milestone/3)
 **The Transmutation Begins**
 
-Focus: richer evaluation fidelity.
+Focus: richer evaluation fidelity and better result inspection.
 
 Open issues:
 - [#69](https://github.com/ccarvalho-eng/aludel/issues/69) embedded app callback execution for high-fidelity evals
 - [#43](https://github.com/ccarvalho-eng/aludel/issues/43) deep comparison scoring for structured output assertions
+- [#73](https://github.com/ccarvalho-eng/aludel/issues/73) add copy actions for run and suite results
+- [#77](https://github.com/ccarvalho-eng/aludel/issues/77) export raw run and suite results as JSON
+- [#75](https://github.com/ccarvalho-eng/aludel/issues/75) support nullable metrics and callback metadata in result views
 
 Expected outcome:
 - high-fidelity evals against real host-app execution paths
 - better scoring for structured outputs
-- stronger signal for prompt and provider comparison
+- easier debugging and result reuse
+- stronger result views for callback-mode and structured-output workflows
 
 ### [v1.0 Archdruid](https://github.com/ccarvalho-eng/aludel/milestone/5)
 **The Great Work is Done**
@@ -79,10 +83,13 @@ Focus: optimization and prompt intelligence after workflow/eval primitives are i
 
 Open issues:
 - [#12](https://github.com/ccarvalho-eng/aludel/issues/12) integrate GEPA for prompt evolution and optimization
+- [#76](https://github.com/ccarvalho-eng/aludel/issues/76) export prompt evolution metrics
+- [#74](https://github.com/ccarvalho-eng/aludel/issues/74) add prompt version diff view
 
 Expected outcome:
 - prompt evolution intelligence
-- optimization-oriented workflows on top of existing evaluation history
+- clearer prompt history analysis and comparison
+- exportable metrics for optimization-oriented workflows
 - a clearer path from testing to systematic improvement
 
 ## Unassigned Future Milestones
@@ -107,6 +114,6 @@ The roadmap now reads as a coherent progression:
 
 1. Refine the immediate UX and trim workflow-heavy LiveViews.
 2. Strengthen execution ownership and platform reliability.
-3. Improve evaluation fidelity and scoring.
+3. Improve evaluation fidelity, structured scoring, and result inspection.
 4. Expand into workflow evaluation.
 5. Build optimization intelligence on top of stronger evaluation primitives.
