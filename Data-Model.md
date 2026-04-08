@@ -1,7 +1,5 @@
 Aludel stores prompts, executions, evaluations, projects, and provider configuration in PostgreSQL. The relational shape stays explicit where lineage and consistency matter, while JSON-like payloads remain flexible for assertions, variable values, and run output.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/36abc147-f0ac-46cc-8d60-ab4ebbc80baa" />
-
 ## Schema Diagram
 
 ```mermaid
