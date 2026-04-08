@@ -24,7 +24,7 @@ flowchart LR
 
 - [Installation](./Installation) - How to light the furnace: standalone, embedded, and Docker deployment paths
 - [Quick Start](./Quick-Start) - The first working ritual, from provider setup to results
-- [Providers](./Providers) - The available reagents: OpenAI, Anthropic, and Ollama
+- [Providers](./Providers) - The available reagents: OpenAI, Anthropic, Google Gemini, and Ollama
 
 ### Understand the System
 

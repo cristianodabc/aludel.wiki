@@ -6,6 +6,7 @@ Aludel supports cloud and local providers through a shared configuration model, 
 |----------|------------|---------|----------|----------------|
 | OpenAI | Cloud | Required | Fast setup and broad model coverage | Yes, with PDF-to-image conversion |
 | Anthropic | Cloud | Required | Strong long-form and document workflows | Yes, with native PDF support |
+| Google Gemini | Cloud | Required | Fast multimodal evaluation and broad Gemini model coverage | Yes, via Gemini multimodal models |
 | Ollama | Local | Not required | Local development and private evaluation | Yes, via ImageMagick conversion |
 
 ## Configuration Shape
@@ -14,7 +15,7 @@ All providers follow the same top-level shape, which keeps the outer vessel fami
 
 ```json
 {
-  "provider_type": "openai | anthropic | ollama",
+  "provider_type": "openai | anthropic | google | ollama",
   "model": "provider-specific-model",
   "api_endpoint": "optional override",
   "config": {}
@@ -57,6 +58,23 @@ Requires the `ANTHROPIC_API_KEY` environment variable.
 
 Common models: `claude-3-5-sonnet-20241022`, `claude-3-5-haiku-20241022`, `claude-3-opus-20240229`
 
+### Google Gemini
+
+Requires the `GOOGLE_API_KEY` environment variable.
+
+```json
+{
+  "provider_type": "google",
+  "model": "gemini-2.5-flash",
+  "config": {
+    "temperature": 0.7,
+    "max_tokens": 1024
+  }
+}
+```
+
+Common models: `gemini-2.5-flash`, `gemini-2.5-pro`
+
 ### Ollama
 
 No API key is required. Ollama runs locally and is well suited to private experiments and fast iteration.
@@ -89,6 +107,7 @@ Additional provider-specific parameters:
 
 - OpenAI: `frequency_penalty`, `presence_penalty`, `seed`
 - Anthropic: `top_k`
+- Google Gemini: provider-specific support continues to follow the model capabilities surfaced in the UI
 - Ollama: `num_ctx`, `num_predict`, `repeat_penalty`
 
 ## API Keys
@@ -98,6 +117,7 @@ Keys are read from the environment and are not stored in the database:
 ```bash
 export OPENAI_API_KEY=sk-...
 export ANTHROPIC_API_KEY=sk-ant-...
+export GOOGLE_API_KEY=AIza...
 ```
 
 ## Cost Tracking

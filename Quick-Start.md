@@ -17,6 +17,7 @@ Start with one local model and one hosted model if you want a quick read on the 
 | Ollama | `llama3` | `http://localhost:11434/api/chat` available |
 | OpenAI | `gpt-4o` | `OPENAI_API_KEY` |
 | Anthropic | `claude-3-5-sonnet-20241022` | `ANTHROPIC_API_KEY` |
+| Google Gemini | `gemini-2.5-flash` | `GOOGLE_API_KEY` |
 
 See [Providers](./Providers) for complete configuration details.
 

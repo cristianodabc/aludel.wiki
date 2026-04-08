@@ -42,6 +42,7 @@ Current implementations:
 
 - `OpenAI`
 - `Anthropic`
+- `Google`
 - `Ollama`
 
 ### Document Converter Behaviour

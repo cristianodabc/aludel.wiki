@@ -188,7 +188,7 @@ Each run result captures provider-specific output plus execution metrics.
 
 ```elixir
 field :name, :string
-field :provider, Ecto.Enum, values: [:openai, :anthropic, :ollama]
+field :provider, Ecto.Enum, values: [:openai, :anthropic, :ollama, :google]
 field :model, :string
 field :config, :map
 ```

@@ -1,4 +1,4 @@
-Aludel's roadmap follows the current GitHub milestones and open issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth, analytics, and optimization.
+Aludel's roadmap follows the current GitHub milestones and tracked issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth, analytics, and optimization.
 
 ## Milestone Overview
 
@@ -34,7 +34,6 @@ Tracked issues:
 - [#50](https://github.com/ccarvalho-eng/aludel/issues/50) make LLM request concurrency configurable
 - [#44](https://github.com/ccarvalho-eng/aludel/issues/44) retry individual test cases
 - [#31](https://github.com/ccarvalho-eng/aludel/issues/31) default pricing with override support
-- [#72](https://github.com/ccarvalho-eng/aludel/issues/72) add Gemini provider support
 - [#28](https://github.com/ccarvalho-eng/aludel/issues/28) custom storage backends for test case documents
 - [#88](https://github.com/ccarvalho-eng/aludel/issues/88) enforce assertion validation consistently across visual and JSON editors
 - [#87](https://github.com/ccarvalho-eng/aludel/issues/87) make `json_field` assertions type-aware for scalar comparisons
