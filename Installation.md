@@ -1,7 +1,5 @@
 Three deployment modes: standalone, embedded, or Docker.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/15c5ba6c-d5f5-4132-9971-6c6cc1f9006b" />
-
 ## Prerequisites
 
 - Elixir 1.17+
