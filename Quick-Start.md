@@ -1,7 +1,5 @@
 This is the fastest path from a fresh installation to a repeatable evaluation loop, where a rough prompt is tested, tempered, and measured until it holds its shape.
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/563b7656-bfe3-4ca1-8377-0e9f07cd5ec0" />
-
 ```mermaid
 flowchart LR
     A[Configure Providers] --> B[Create Prompt]
