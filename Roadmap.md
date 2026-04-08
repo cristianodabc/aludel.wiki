@@ -31,17 +31,21 @@ Open issues:
 - [#61](https://github.com/ccarvalho-eng/aludel/issues/61) architecture: introduce application-service boundaries and thin LiveViews
 - [#60](https://github.com/ccarvalho-eng/aludel/issues/60) move run execution orchestration into a supervised application service
 - [#62](https://github.com/ccarvalho-eng/aludel/issues/62) model explicit run execution states and transitions
+- [#89](https://github.com/ccarvalho-eng/aludel/issues/89) recover `SuiteLive` when background suite execution task crashes
 - [#51](https://github.com/ccarvalho-eng/aludel/issues/51) optimize LiveView run updates with selective fetching
 - [#50](https://github.com/ccarvalho-eng/aludel/issues/50) make LLM request concurrency configurable
 - [#44](https://github.com/ccarvalho-eng/aludel/issues/44) retry individual test cases
 - [#31](https://github.com/ccarvalho-eng/aludel/issues/31) default pricing with override support
 - [#72](https://github.com/ccarvalho-eng/aludel/issues/72) add Gemini provider support
 - [#28](https://github.com/ccarvalho-eng/aludel/issues/28) custom storage backends for test case documents
+- [#88](https://github.com/ccarvalho-eng/aludel/issues/88) enforce assertion validation consistently across visual and JSON editors
+- [#87](https://github.com/ccarvalho-eng/aludel/issues/87) make `json_field` assertions type-aware for scalar comparisons
 
 Expected outcome:
 - clearer application boundaries
 - supervised and explicit execution ownership
 - better UI feedback for long-running work
+- stricter and more trustworthy assertion semantics
 - expanded core provider coverage
 - stronger production-readiness for pricing and document storage
 
