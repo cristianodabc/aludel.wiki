@@ -10,7 +10,7 @@ Due: April 13, 2026
 
 Focus: immediate workflow cleanup and provider UX polish.
 
-Open issues:
+Tracked issues:
 - [#59](https://github.com/ccarvalho-eng/aludel/issues/59) extract suite editor workflow out of `SuiteLive.Show`
 - [#58](https://github.com/ccarvalho-eng/aludel/issues/58) apply prompt search and tag filters before pagination
 - [#30](https://github.com/ccarvalho-eng/aludel/issues/30) implement custom select dropdown component
@@ -27,7 +27,7 @@ Expected outcome:
 
 Focus: architecture, supervision, run execution, and platform reliability.
 
-Open issues:
+Tracked issues:
 - [#61](https://github.com/ccarvalho-eng/aludel/issues/61) architecture: introduce application-service boundaries and thin LiveViews
 - [#60](https://github.com/ccarvalho-eng/aludel/issues/60) move run execution orchestration into a supervised application service
 - [#62](https://github.com/ccarvalho-eng/aludel/issues/62) model explicit run execution states and transitions
@@ -54,7 +54,7 @@ Expected outcome:
 
 Focus: richer evaluation fidelity and better result inspection.
 
-Open issues:
+Tracked issues:
 - [#69](https://github.com/ccarvalho-eng/aludel/issues/69) embedded app callback execution for high-fidelity evals
 - [#43](https://github.com/ccarvalho-eng/aludel/issues/43) deep comparison scoring for structured output assertions
 - [#73](https://github.com/ccarvalho-eng/aludel/issues/73) add copy actions for run and suite results
@@ -72,7 +72,7 @@ Expected outcome:
 
 Focus: first-class workflow evaluation.
 
-Open issues:
+Tracked issues:
 - [#42](https://github.com/ccarvalho-eng/aludel/issues/42) workflow evaluation support
 
 Expected outcome:
@@ -85,7 +85,7 @@ Expected outcome:
 
 Focus: decision-oriented analytics and regression visibility.
 
-Open issues:
+Tracked issues:
 - [#78](https://github.com/ccarvalho-eng/aludel/issues/78) rework dashboard stats around rolling windows and period deltas
 - [#81](https://github.com/ccarvalho-eng/aludel/issues/81) add outcome-weighted efficiency metrics
 - [#80](https://github.com/ccarvalho-eng/aludel/issues/80) add version-over-version deltas to prompt evolution
@@ -102,7 +102,7 @@ Expected outcome:
 
 Focus: richer prompt analysis surfaces after analytics and workflow primitives are in place.
 
-Open issues:
+Tracked issues:
 - [#76](https://github.com/ccarvalho-eng/aludel/issues/76) export prompt evolution metrics
 - [#74](https://github.com/ccarvalho-eng/aludel/issues/74) add prompt version diff view
 
@@ -116,7 +116,7 @@ Expected outcome:
 
 Focus: optimization and recommendation systems built on top of mature evaluation and analytics.
 
-Open issues:
+Tracked issues:
 - [#12](https://github.com/ccarvalho-eng/aludel/issues/12) integrate GEPA for prompt evolution and optimization
 
 Expected outcome:
