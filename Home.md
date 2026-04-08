@@ -1,6 +1,6 @@
 Welcome to the **Aludel** wiki!
 
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/5aafc9d0-7aa8-4b11-9706-1e50a0df74a6" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/2b0e6c2e-f3d7-433b-9160-63f2b05b16c0" />
 
 Aludel is a Phoenix-based workbench for refining prompts, comparing model behavior, and tracing how each revision alters the final alloy of quality, latency, and cost.
 
