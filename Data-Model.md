@@ -49,6 +49,10 @@ erDiagram
         id prompt_version_id
         string name
         json variable_values
+        string status
+        datetime started_at
+        datetime completed_at
+        string error_summary
         datetime inserted_at
         datetime updated_at
     }
@@ -64,6 +68,8 @@ erDiagram
         float cost_usd
         string status
         string error
+        datetime started_at
+        datetime completed_at
         datetime inserted_at
         datetime updated_at
     }
@@ -74,6 +80,7 @@ erDiagram
         string provider
         string model
         json config
+        json pricing
         datetime inserted_at
         datetime updated_at
     }
@@ -101,7 +108,8 @@ erDiagram
         id test_case_id
         string filename
         string content_type
-        binary data
+        string storage_key
+        string storage_backend
         integer size_bytes
         datetime inserted_at
         datetime updated_at
@@ -162,11 +170,15 @@ Prompt versions are immutable snapshots. Each new template revision is stored as
 ```elixir
 field :name, :string
 field :variable_values, :map
+field :status, Ecto.Enum, values: [:pending, :running, :completed, :partial_failure, :failed]
+field :started_at, :utc_datetime
+field :completed_at, :utc_datetime
+field :error_summary, :string
 belongs_to :prompt_version
 has_many :run_results, RunResult
 ```
 
-A run executes a specific prompt version with a set of variable substitutions across one or more providers.
+A run executes a specific prompt version with a set of variable substitutions across one or more providers. The run row tracks the overall lifecycle, while the child `run_results` rows track provider-by-provider progress.
 
 ### run_results
 
@@ -176,8 +188,10 @@ field :input_tokens, :integer
 field :output_tokens, :integer
 field :latency_ms, :integer
 field :cost_usd, :float
-field :status, Ecto.Enum, values: [:pending, :streaming, :completed, :error]
+field :status, Ecto.Enum, values: [:pending, :running, :completed, :error]
 field :error, :string
+field :started_at, :utc_datetime
+field :completed_at, :utc_datetime
 belongs_to :run
 belongs_to :provider
 ```
@@ -191,9 +205,10 @@ field :name, :string
 field :provider, Ecto.Enum, values: [:openai, :anthropic, :ollama, :google]
 field :model, :string
 field :config, :map
+field :pricing, :map
 ```
 
-Provider-specific settings such as API keys, temperature, and token limits are stored in the `config` map.
+Provider-specific settings such as temperature and token limits are stored in the `config` map. Optional `pricing` overrides can replace the built-in per-model defaults used for cost estimation.
 
 ### suites
 
@@ -223,12 +238,14 @@ Supported assertion types include `contains`, `not_contains`, `regex`, `exact_ma
 ```elixir
 field :filename, :string
 field :content_type, :string
-field :data, :binary
+field :data, :binary, virtual: true
+field :storage_key, :string
+field :storage_backend, :string
 field :size_bytes, :integer
 belongs_to :test_case
 ```
 
-Documents are stored directly in the database and can be attached to test cases to support richer evaluation inputs.
+Documents are attached to test cases, but the persisted row stores metadata plus the external storage location. The uploaded binary exists only during validation and handoff to `Aludel.Storage`.
 
 ### suite_runs
 
@@ -249,13 +266,12 @@ Suite runs record the aggregate result of executing every test case in a suite a
 
 - Structured tables preserve prompt lineage, suite history, and provider associations.
 - Flexible fields such as `variable_values`, `assertions`, `results`, and provider `config` are stored as map-like JSON data.
-- Prompt-related records cascade where lineage must stay consistent, while project references on prompts and suites are nilified on delete.
 - Prompt versions and suite runs support historical comparison across providers, latency, cost, and pass rates.
+- Uploaded suite documents live behind a storage adapter. Development defaults to local storage, while production uses AWS S3 or Google Cloud Storage.
 
 ## Query Examples
 
 ```elixir
-# Prompt with latest version first
 Prompt
 |> Repo.get!(id)
 |> Repo.preload(versions: from(v in PromptVersion, order_by: [desc: v.version]))

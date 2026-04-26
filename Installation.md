@@ -1,18 +1,109 @@
-Three deployment modes: standalone, embedded, or Docker.
+Aludel can run embedded in an existing Phoenix app, as a standalone dashboard, or through the repository Docker setup.
 
 ## Prerequisites
 
 - Elixir 1.17+
 - PostgreSQL 12+
 - ImageMagick (optional, for PDF conversion)
+- A provider API key for OpenAI, Anthropic, or Google Gemini if you are not using only Ollama
+
+Aludel depends on PostgreSQL-specific features, including `JSONB`, `percentile_disc()`, and `DATE()`-based aggregations. SQLite and MySQL are not supported.
+
+## Embedded Phoenix App
+
+Use this path when you want Aludel mounted inside an existing Phoenix application.
+
+### 1. Add the dependency
+
+```elixir
+def deps do
+  [
+    {:aludel, "~> 0.1"}
+  ]
+end
+```
+
+```bash
+mix deps.get
+```
+
+### 2. Configure the repo
+
+```elixir
+config :aludel, repo: YourApp.Repo
+```
+
+### 3. Install and run migrations
+
+```bash
+mix aludel.install
+mix ecto.migrate
+```
+
+### 4. Mount the dashboard
+
+```elixir
+use YourAppWeb, :router
+import Aludel.Web.Router
+
+if Mix.env() == :dev do
+  scope "/dev" do
+    pipe_through :browser
+    aludel_dashboard "/aludel"
+  end
+end
+```
+
+`aludel_dashboard/2` also supports options such as `:resolver`, `:on_mount`, `:socket_path`, `:transport`, and `:logo_path` if your host app needs custom auth or routing behavior.
+
+### 5. Configure provider keys
+
+In `config/runtime.exs`:
+
+```elixir
+config :aludel, :llm,
+  openai_api_key: System.get_env("OPENAI_API_KEY"),
+  anthropic_api_key: System.get_env("ANTHROPIC_API_KEY"),
+  google_api_key: System.get_env("GOOGLE_API_KEY")
+```
+
+### 6. Configure document storage
+
+Development can use the local adapter:
+
+```elixir
+config :aludel, Aludel.Storage,
+  adapter: Aludel.Interfaces.Storage.Adapters.Local,
+  backends: [{Aludel.Interfaces.Storage.Adapters.Local, []}]
+```
+
+Production requires `ALUDEL_STORAGE_BACKEND` and a supported cloud backend:
+
+```bash
+export ALUDEL_STORAGE_BACKEND=aws
+export AWS_S3_BUCKET=aludel-uploads
+export AWS_REGION=us-east-1
+export AWS_ACCESS_KEY_ID=...
+export AWS_SECRET_ACCESS_KEY=...
+```
+
+```bash
+export ALUDEL_STORAGE_BACKEND=gcs
+export GCS_BUCKET=aludel-uploads
+export GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/service-account.json
+```
+
+If your GCS bucket requires requester-pays access, also set `GCS_USER_PROJECT`.
 
 ## Standalone Application
+
+Use this path when you want Aludel running by itself.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-org/aludel.git
-cd aludel
+git clone https://github.com/ccarvalho-eng/aludel.git
+cd aludel/standalone
 ```
 
 ### 2. Install Dependencies
@@ -21,28 +112,20 @@ cd aludel
 mix deps.get
 ```
 
-### 3. Configure Database
-
-Update `config/dev.exs`:
-
-```elixir
-config :aludel, Aludel.Repo,
-  username: "postgres",
-  password: "postgres",
-  hostname: "localhost",
-  database: "aludel_dev",
-  pool_size: 10
-```
-
-### 4. Setup Database
+### 3. Create and migrate the database
 
 ```bash
-mix ecto.setup
+mix ecto.create
+mix ecto.migrate
 ```
 
-Creates database, runs migrations, and seeds demo data.
+To load sample prompts, providers, and suites:
 
-### 5. Start the Server
+```bash
+mix aludel.seed
+```
+
+### 4. Start the server
 
 ```bash
 mix phx.server
@@ -50,96 +133,42 @@ mix phx.server
 
 Access at `http://localhost:4000`.
 
-## Embedded Mode
-
-Embed as a Hex package in existing Phoenix apps.
-
-### 1. Add Dependency
-
-In your `mix.exs`:
-
-```elixir
-def deps do
-  [
-    {:aludel, "~> 0.1.12"}
-  ]
-end
-```
-
-### 2. Install and Configure
-
-```bash
-mix deps.get
-mix aludel.install
-```
-
-### 3. Configure Repository
-
-In `config/config.exs`:
-
-```elixir
-config :aludel,
-  repo: YourApp.Repo,
-  ecto_repos: [YourApp.Repo]
-```
-
-### 4. Run Migrations
-
-```bash
-mix ecto.migrate
-```
-
-### 5. Mount in Router
-
-In `lib/your_app_web/router.ex`:
-
-```elixir
-scope "/admin" do
-  pipe_through [:browser, :require_authenticated_user]
-
-  live_session :aludel,
-    on_mount: [{AludelWeb.Authentication, :ensure_authenticated}] do
-    AludelWeb.Router.aludel_routes("/aludel")
-  end
-end
-```
-
 ## Docker Deployment
 
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/your-org/aludel.git
+git clone https://github.com/ccarvalho-eng/aludel.git
 cd aludel
 ```
 
 ### 2. Create Environment File
 
-Copy `.env.example` to `.env`:
+Create `.env` with the values expected by `docker-compose.yaml`:
 
 ```bash
-DATABASE_URL=postgres://postgres:postgres@db:5432/aludel_prod
+DATABASE_URL=postgres://postgres:postgres@db:5432/aludel_dash
 SECRET_KEY_BASE=your_secret_key_here
 OPENAI_API_KEY=sk-...
 ANTHROPIC_API_KEY=sk-ant-...
-GOOGLE_API_KEY=AIza...
+GOOGLE_API_KEY=...
 PHX_HOST=localhost
 ```
 
 ### 3. Start Services
 
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
-Access at `http://localhost:4000`.
+This builds the standalone app image from `standalone/Dockerfile`, starts PostgreSQL, runs migrations, and launches the dashboard at `http://localhost:4000`.
 
 ## Environment Variables
 
 ```bash
 export OPENAI_API_KEY=sk-...
 export ANTHROPIC_API_KEY=sk-ant-...
-export GOOGLE_API_KEY=AIza...
+export GOOGLE_API_KEY=...
 # Ollama: no API key required
 ```
 
@@ -147,9 +176,11 @@ export GOOGLE_API_KEY=AIza...
 
 ```bash
 mix test
+mix precommit
 ```
 
 ## Next Steps
 
 - [Quick Start](./Quick-Start)
 - [Providers](./Providers)
+- [Architecture](./Architecture)

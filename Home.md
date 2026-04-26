@@ -1,6 +1,8 @@
 Welcome to the **Aludel** wiki!
 
-Aludel is a Phoenix-based workbench for refining prompts, comparing model behavior, and tracing how each revision alters the final alloy of quality, latency, and cost.
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/5aafc9d0-7aa8-4b11-9706-1e50a0df74a6" />
+
+Aludel is a Phoenix-native workbench for evaluating prompts with real visibility. It helps teams compare provider behavior, track prompt history, and turn important scenarios into repeatable regression suites.
 
 ```mermaid
 flowchart LR
@@ -15,15 +17,17 @@ flowchart LR
 - Multi-provider prompt execution from one workspace
 - Versioned prompt templates with `{{variable}}` interpolation
 - Repeatable evaluation suites with assertion-based validation
+- Optional document attachments for suite test cases
 - Separate typed project groupings for prompts and suites
-- PostgreSQL-backed metrics for latency, tokens, and estimated cost
+- PostgreSQL-backed metrics for latency, tokens, execution state, and estimated cost
+- Configurable document storage backends for local development and cloud deployments
 
 ## The Workbench
 
 ### Get Started
 
-- [Installation](./Installation) - How to light the furnace: standalone, embedded, and Docker deployment paths
-- [Quick Start](./Quick-Start) - The first working ritual, from provider setup to results
+- [Installation](./Installation) - How to light the furnace: embedded, standalone, Docker, and storage setup
+- [Quick Start](./Quick-Start) - The first working loop, from provider setup to results
 - [Providers](./Providers) - The available reagents: OpenAI, Anthropic, Google Gemini, and Ollama
 
 ### Understand the System
