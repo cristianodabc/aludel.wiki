@@ -10,13 +10,16 @@ flowchart LR
     UI[LiveView UI]
     C[Contexts]
     I[Interfaces]
+    S[Storage]
     X[External Services]
     DB[(PostgreSQL)]
 
     UI --> C
     C --> I
     C --> DB
+    C --> S
     I --> X
+    S --> X
 ```
 
 ## Context Boundaries
@@ -34,53 +37,71 @@ flowchart LR
 
 The interface layer keeps provider-specific logic out of the contexts, so new integrations can be introduced like new metals in the crucible, without recasting the rest of the system.
 
-### LLM Behaviour
+### LLM Client
 
 ```elixir
-@callback call(config :: map(), prompt :: String.t()) ::
-  {:ok, response :: String.t()} | {:error, term()}
+Aludel.LLM.call(provider, prompt, documents: documents)
 ```
 
 Current implementations:
 
-- `OpenAI`
-- `Anthropic`
-- `Ollama`
+- `Aludel.Interfaces.LLM.Providers.OpenAI`
+- `Aludel.Interfaces.LLM.Providers.Anthropic`
+- `Aludel.Interfaces.LLM.Providers.Google`
+- `Aludel.Interfaces.LLM.Providers.Ollama`
+
+Each provider adapter normalizes output into a common result shape with:
+
+- `output`
+- `input_tokens`
+- `output_tokens`
+- `latency_ms`
+- `cost_usd`
 
 ### Document Converter Behaviour
 
 ```elixir
-@callback convert(source :: String.t(), format :: String.t()) ::
-  {:ok, path :: String.t()} | {:error, term()}
+Aludel.DocumentConverter.pdf_to_image(document)
 ```
 
 Current implementation:
 
-- `ImageMagick` for document-to-image conversion such as PDF to PNG
+- `ImageMagick` for PDF-to-PNG conversion when a provider does not accept native PDFs
+
+### Document Storage
+
+Uploaded suite documents move through `Aludel.Storage`, which selects an adapter and persists file contents outside the relational row.
+
+Current backends:
+
+- `Aludel.Interfaces.Storage.Adapters.Local`
+- `Aludel.Interfaces.Storage.Adapters.AWS`
+- `Aludel.Interfaces.Storage.Adapters.GCS`
 
 ## Primary Flows
 
 ### Prompt Execution
 
-This is the main path from intent to result: a prompt is shaped in the UI, handed to the run engine, translated through a provider adapter, and returned with enough telemetry to judge its worth.
+This is the main path from intent to result: a prompt is shaped in the UI, handed to the run executor, translated through a provider adapter, and returned with enough telemetry to judge its worth.
 
 ```mermaid
 sequenceDiagram
     participant U as User
     participant LV as LiveView
-    participant R as Runs
-    participant L as LLM Behaviour
+    participant R as Runs.Executor
+    participant L as Aludel.LLM
     participant P as Provider API
     participant DB as PostgreSQL
 
     U->>LV: Submit prompt variables and providers
-    LV->>R: execute_run/2
-    R->>L: call/2 for each provider
+    LV->>R: launch/2
+    R->>DB: mark run as running, create pending results
+    R->>L: call/3 for each provider
     L->>P: HTTP request
     P-->>L: Model response
-    L-->>R: Normalized result
-    R->>DB: Persist run and run_results
-    R-->>LV: Return execution status and metrics
+    L-->>R: Normalized result with usage and cost
+    R->>DB: Persist per-provider completion or error
+    R-->>LV: Broadcast status updates over PubSub
 ```
 
 ### Suite Execution
@@ -92,10 +113,10 @@ flowchart TD
     A[LiveView starts suite run]
     B[Evals.run_suite/2]
     C[Iterate test cases]
-    D[Create run]
-    E[Execute prompt via Runs]
+    D[Load and prepare document attachments]
+    E[Execute prompt via provider adapters]
     F[Validate assertions]
-    G[Aggregate results]
+    G[Aggregate pass fail cost and latency]
     H[Persist suite_run]
 
     A --> B --> C --> D --> E --> F --> C
@@ -104,12 +125,13 @@ flowchart TD
 
 ## Deployment Modes
 
-- Standalone: self-contained Phoenix application
-- Embedded: packaged into a host application and mounted in its router while sharing repo and config
+- Standalone: self-contained Phoenix application under `standalone/`
+- Embedded: packaged into a host application and mounted with `aludel_dashboard/2` while sharing repo and config
 
 ## Extension Points
 
 - Add an LLM provider by implementing `Aludel.Interfaces.LLM.Behaviour`
 - Add a document converter by implementing `Aludel.Interfaces.DocumentConverter.Behaviour`
+- Add a storage backend by implementing the `put/4`, `get/2`, and `delete/2` adapter callbacks used by `Aludel.Storage`
 
 See [Data Model](./Data-Model) for entity relationships and storage details.
