@@ -3,9 +3,10 @@ This is the fastest path from a fresh installation to a repeatable evaluation lo
 ```mermaid
 flowchart LR
     A[Configure Providers] --> B[Create Prompt]
-    B --> C[Run Across Models]
-    C --> D[Create Test Suite]
-    D --> E[Track Evolution]
+    B --> C[Choose Native or App Callback Execution]
+    C --> D[Run Across Models]
+    D --> E[Create Test Suite]
+    E --> F[Track Evolution and Export Results]
 ```
 
 ## 1. Configure Providers
@@ -35,7 +36,8 @@ Summarize the following article in 3-5 bullet points:
 
 1. Select one or more providers.
 2. Supply variable values for the template.
-3. Execute the run and compare outputs side by side.
+3. Choose whether Aludel should call the provider directly or route execution through your app callback.
+4. Execute the run and compare outputs side by side.
 
 Each result captures the marks left by the run:
 
@@ -44,6 +46,9 @@ Each result captures the marks left by the run:
 - Input and output token counts
 - Estimated cost in USD
 - Execution status per provider result
+- Optional callback metadata when your app returns it
+
+In callback mode, token, latency, and cost fields may be absent. The run views still render cleanly and show `N/A` where your executor omits a metric.
 
 ## 4. Create a Test Suite
 
@@ -68,7 +73,8 @@ Supported assertion types:
 - `not_contains` for absence checks
 - `regex` for pattern validation
 - `exact_match` for exact output comparisons
-- `json_field` for structured response validation
+- `json_field` for typed structured response validation
+- `json_deep_compare` for partial JSON scoring with an optional threshold
 
 Test cases can also include uploaded documents such as PDFs, images, CSV, JSON, and plain text files. Aludel stores the document metadata in PostgreSQL and persists the file contents through the configured storage backend.
 
@@ -79,9 +85,12 @@ Every prompt update creates a new version, which makes it possible to compare:
 - Success rate across versions
 - Latency trends over time
 - Cost changes by provider and prompt version
+- Average structured-output score across suite runs
 - Provider-specific execution failures and partial failures
 
 Use the **Evolution** view to see whether each change refined the prompt or introduced fresh impurities.
+
+Run and suite result pages also include copy actions and raw JSON export endpoints, which makes it easier to hand off structured evidence or inspect assertion details outside the UI.
 
 ## Next Steps
 

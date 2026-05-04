@@ -66,6 +66,7 @@ erDiagram
         integer output_tokens
         integer latency_ms
         float cost_usd
+        json metadata
         string status
         string error
         datetime started_at
@@ -125,6 +126,7 @@ erDiagram
         integer failed
         decimal avg_cost_usd
         integer avg_latency_ms
+        decimal avg_score
         datetime inserted_at
         datetime updated_at
     }
@@ -188,6 +190,7 @@ field :input_tokens, :integer
 field :output_tokens, :integer
 field :latency_ms, :integer
 field :cost_usd, :float
+field :metadata, :map
 field :status, Ecto.Enum, values: [:pending, :running, :completed, :error]
 field :error, :string
 field :started_at, :utc_datetime
@@ -196,7 +199,7 @@ belongs_to :run
 belongs_to :provider
 ```
 
-Each run result captures provider-specific output plus execution metrics.
+Each run result captures provider-specific output plus execution metrics. In callback mode it can also persist arbitrary JSON-encodable `metadata`, and any missing metrics remain `nil` instead of forcing placeholder values.
 
 ### providers
 
@@ -231,7 +234,7 @@ belongs_to :suite
 has_many :documents, TestCaseDocument
 ```
 
-Supported assertion types include `contains`, `not_contains`, `regex`, `exact_match`, and `json_field`.
+Supported assertion types include `contains`, `not_contains`, `regex`, `exact_match`, `json_field`, and `json_deep_compare`.
 
 ### test_case_documents
 
@@ -255,18 +258,19 @@ field :passed, :integer
 field :failed, :integer
 field :avg_cost_usd, :decimal
 field :avg_latency_ms, :integer
+field :avg_score, :decimal
 belongs_to :suite
 belongs_to :prompt_version
 belongs_to :provider
 ```
 
-Suite runs record the aggregate result of executing every test case in a suite against a specific prompt version and provider.
+Suite runs record the aggregate result of executing every test case in a suite against a specific prompt version and provider. Individual result maps can include assertion result detail, per-test structured-output scores, retry metadata, and callback metadata, while the row-level `avg_score` summarizes structured-output quality across the run.
 
 ## Storage Characteristics
 
 - Structured tables preserve prompt lineage, suite history, and provider associations.
 - Flexible fields such as `variable_values`, `assertions`, `results`, and provider `config` are stored as map-like JSON data.
-- Prompt versions and suite runs support historical comparison across providers, latency, cost, and pass rates.
+- Prompt versions and suite runs support historical comparison across providers, latency, cost, pass rates, and structured-output scores.
 - Uploaded suite documents live behind a storage adapter. Development defaults to local storage, while production uses AWS S3 or Google Cloud Storage.
 
 ## Query Examples

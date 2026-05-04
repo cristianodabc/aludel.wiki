@@ -29,6 +29,7 @@ flowchart LR
 | `Evals` | Test suites, assertions, and evaluation orchestration |
 | `Providers` | Provider configuration and model selection |
 | `Stats` | Aggregated metrics such as latency, cost, and success rate |
+| `Execution` | Shared boundary for native provider calls and host-app callbacks |
 
 ## Interface Layer
 
@@ -55,6 +56,26 @@ Each provider adapter normalizes output into a common result shape with:
 - `latency_ms`
 - `cost_usd`
 
+### Execution Boundary
+
+```elixir
+Aludel.Execution.execute(%{
+  kind: :run | :suite,
+  prompt_version: prompt_version,
+  variables: variables,
+  provider: provider,
+  documents: documents,
+  metadata: metadata
+})
+```
+
+`Aludel.Execution` selects between:
+
+- native mode, which renders the prompt and calls the configured provider adapter directly
+- callback mode, which delegates execution to a host-app module implementing `Aludel.Executor`
+
+Callback responses share the same output shape as native responses, but metrics such as tokens, latency, and cost remain optional so host workflows can return only what they know.
+
 ### Document Converter Behaviour
 
 ```elixir
@@ -79,26 +100,23 @@ Current backends:
 
 ### Prompt Execution
 
-This is the main path from intent to result: a prompt is shaped in the UI, handed to the run executor, translated through a provider adapter, and returned with enough telemetry to judge its worth.
+This is the main path from intent to result: a prompt is shaped in the UI, handed to the execution boundary, then either sent to a provider adapter directly or dispatched into the host app callback before the normalized result comes back with enough telemetry to judge its worth.
 
 ```mermaid
 sequenceDiagram
     participant U as User
     participant LV as LiveView
-    participant R as Runs.Executor
-    participant L as Aludel.LLM
-    participant P as Provider API
+    participant X as Aludel.Execution
+    participant M as Native LLM or App Callback
     participant DB as PostgreSQL
 
     U->>LV: Submit prompt variables and providers
-    LV->>R: launch/2
-    R->>DB: mark run as running, create pending results
-    R->>L: call/3 for each provider
-    L->>P: HTTP request
-    P-->>L: Model response
-    L-->>R: Normalized result with usage and cost
-    R->>DB: Persist per-provider completion or error
-    R-->>LV: Broadcast status updates over PubSub
+    LV->>X: execute/1 for each provider
+    X->>DB: mark run as running, create pending results
+    X->>M: native provider call or callback executor
+    M-->>X: Normalized result with optional metrics and metadata
+    X->>DB: Persist per-provider completion or error
+    X-->>LV: Broadcast status updates over PubSub
 ```
 
 ### Suite Execution
@@ -130,5 +148,6 @@ flowchart TD
 - Add an LLM provider by implementing `Aludel.Interfaces.LLM.Behaviour`
 - Add a document converter by implementing `Aludel.Interfaces.DocumentConverter.Behaviour`
 - Add a storage backend by implementing the `put/4`, `get/2`, and `delete/2` adapter callbacks used by `Aludel.Storage`
+- Add a host-app execution path by implementing `Aludel.Executor`
 
 See [Data Model](./Data-Model) for entity relationships and storage details.

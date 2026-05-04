@@ -1,4 +1,14 @@
-Aludel's roadmap follows the current GitHub milestones and tracked issue assignments. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth, analytics, and optimization.
+Aludel's roadmap follows the major product themes visible in the repository history and changelog. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth, analytics, and optimization.
+
+## Recently Shipped
+
+The current `main` branch has already landed several capabilities that were previously future-facing in older roadmap notes:
+
+- App callback execution for routing runs and suites through a host application's real workflow
+- `json_deep_compare` assertions with partial-match scoring and average suite-run scores
+- Raw JSON exports for run and suite results
+- Result copy actions plus support for nullable callback metrics and metadata
+- Configurable document storage backends for local, AWS S3, and Google Cloud Storage
 
 ## Milestone Overview
 
@@ -49,7 +59,7 @@ Expected outcome:
 ### [v0.3 Alchemist](https://github.com/ccarvalho-eng/aludel/milestone/3)
 **The Transmutation Begins**
 
-Focus: richer evaluation fidelity and better result inspection.
+Focus: richer evaluation fidelity and better result inspection, building on the callback execution and structured-output work already shipped on `main`.
 
 Tracked issues:
 - [#69](https://github.com/ccarvalho-eng/aludel/issues/69) embedded app callback execution for high-fidelity evals
@@ -59,10 +69,9 @@ Tracked issues:
 - [#75](https://github.com/ccarvalho-eng/aludel/issues/75) support nullable metrics and callback metadata in result views
 
 Expected outcome:
-- high-fidelity evals against real host-app execution paths
-- better scoring for structured outputs
-- easier debugging and result reuse
-- stronger result views for callback-mode and structured-output workflows
+- tighten and extend the recently shipped callback-mode and structured-output workflows
+- improve debugging and result reuse around exported artifacts and copied outputs
+- keep result views trustworthy when execution paths return uneven telemetry
 
 ### [v1.0 Archdruid](https://github.com/ccarvalho-eng/aludel/milestone/5)
 **The Great Work is Done**

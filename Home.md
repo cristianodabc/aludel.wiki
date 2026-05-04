@@ -13,11 +13,13 @@ flowchart LR
 ## What Is Forged Here
 
 - Multi-provider prompt execution from one workspace
+- Native provider calls or app-callback execution against your real workflow
 - Versioned prompt templates with `{{variable}}` interpolation
-- Repeatable evaluation suites with assertion-based validation
+- Repeatable evaluation suites with string, field, and deep JSON assertions
 - Optional document attachments for suite test cases
 - Separate typed project groupings for prompts and suites
 - PostgreSQL-backed metrics for latency, tokens, execution state, and estimated cost
+- Copy actions and raw JSON exports for run and suite inspection
 - Configurable document storage backends for local development and cloud deployments
 
 ## The Workbench

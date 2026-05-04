@@ -18,7 +18,7 @@ Use this path when you want Aludel mounted inside an existing Phoenix applicatio
 ```elixir
 def deps do
   [
-    {:aludel, "~> 0.1"}
+    {:aludel, "~> 0.2"}
   ]
 end
 ```
@@ -94,6 +94,18 @@ export GOOGLE_APPLICATION_CREDENTIALS=/absolute/path/to/service-account.json
 ```
 
 If your GCS bucket requires requester-pays access, also set `GCS_USER_PROJECT`.
+
+### 7. Optional: route execution through your app
+
+Native mode is the default, but embedded installs can also hand runs and suites to the host app so Aludel exercises the same orchestration path you use in production.
+
+```elixir
+config :aludel,
+  execution_mode: :callback,
+  executor: MyApp.AludelExecutor
+```
+
+Your executor must implement `Aludel.Executor` and return at least an `output` field. `input_tokens`, `output_tokens`, `latency_ms`, `cost_usd`, and `metadata` are optional, so callback mode can represent workflows that do not emit every metric.
 
 ## Standalone Application
 
