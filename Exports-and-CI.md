@@ -89,6 +89,28 @@ Without a quality policy, it exits unsuccessfully when:
 
 See [Quality Policies](./Quality-Policies) for rule configuration, missing-evidence behavior, and retry semantics.
 
+## ExUnit Quality Gates
+
+Use `Aludel.ExUnit` when the evaluation should run as part of an application test. It supports deterministic and model-based inline metrics, existing persisted suite runs, and execute-and-persist suite gates:
+
+```elixir
+defmodule MyApp.AnswerTest do
+  use ExUnit.Case
+  use Aludel.ExUnit
+
+  test "keeps the answer grounded" do
+    output = MyApp.answer("Where can I change my password?")
+
+    assert_evaluations(output, [
+      %{"type" => "contains", "value" => "account settings"},
+      %{"type" => "not_contains", "value" => "send your password"}
+    ])
+  end
+end
+```
+
+The suite helpers use the same effective status as the Mix task and reporters. See [ExUnit Evaluations](./ExUnit-Evaluations) for runnable examples and database/provider setup guidance.
+
 ## Reporter Formats
 
 Use `--format` to select `console`, `json`, `junit`, or `github`. Add `--output PATH` to write a report to a file, `--pretty` to pretty-print JSON, and JUnit-only `--include-output` when the CI artifact is appropriate for generated responses.
@@ -128,6 +150,7 @@ Keep credentials in the CI platform's secret store and use stable IDs from the t
 
 - [Evaluation Suites](./Evaluation-Suites)
 - [Quality Policies](./Quality-Policies)
+- [ExUnit Evaluations](./ExUnit-Evaluations)
 - [Evaluation Reporters](./Evaluation-Reporters)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Runs and Execution](./Runs-and-Execution)
