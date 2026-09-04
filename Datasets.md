@@ -97,6 +97,7 @@ Aludel.Datasets.populate_suite(dataset, suite)
 
 ## Related Pages
 
+- [Red-Team Datasets](./Red-Team-Datasets)
 - [Evaluation Suites](./Evaluation-Suites)
 - [Data Model](./Data-Model)
 - [Demo Data](./Demo-Data)

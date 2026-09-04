@@ -21,6 +21,7 @@
 - [File-Based Suites](./File-Based-Suites)
 - [Evaluation Reporters](./Evaluation-Reporters)
 - [Datasets](./Datasets)
+- [Red-Team Datasets](./Red-Team-Datasets)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Exports and CI](./Exports-and-CI)
 - [Documents and Storage](./Documents-and-Storage)

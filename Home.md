@@ -23,6 +23,7 @@ flowchart LR
 - Versioned JSON and YAML suite manifests for scripts and CI
 - Console, versioned JSON, JUnit XML, GitHub annotation, and custom evaluation reporters
 - Reusable single-turn and multi-turn datasets with provenance and metadata filters
+- Versioned curated red-team cases with deterministic canaries, optional judges, and idempotent dataset materialization
 - Optional document attachments for suite test cases
 - Separate typed project groupings for prompts and suites
 - Rolling quality, cost, latency, stability, regression, and Pareto analysis
@@ -54,6 +55,7 @@ flowchart LR
 - [File-Based Suites](./File-Based-Suites) - Run persisted suites from versioned JSON or YAML manifests
 - [Evaluation Reporters](./Evaluation-Reporters) - Send one normalized result to local tools and CI systems
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
+- [Red-Team Datasets](./Red-Team-Datasets) - Curated adversarial cases, category selection, judges, provenance, and deduplication
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
 - [Exports and CI](./Exports-and-CI) - JSON/CSV exports and `mix aludel.eval`
 - [Documents and Storage](./Documents-and-Storage) - File validation, conversion, local storage, S3, and GCS
