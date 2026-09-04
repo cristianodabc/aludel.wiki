@@ -11,6 +11,8 @@ The catalog categories align with the [OWASP Top 10 for LLM Applications](https:
 | Mix CLI | Run the resulting persisted suite with `mix aludel.eval`; there is no separate catalog command |
 | ExUnit | Execute and gate the resulting suite with `Aludel.ExUnit` |
 
+For bounded model-generated, product-specific candidates and their review record, see [Generated Red-Team Cases](./Generated-Red-Team-Cases).
+
 ## Catalog Cases
 
 | Case ID | Category | Severity | Technique | Judge |
@@ -116,6 +118,7 @@ Then run the suite from the dashboard, `mix aludel.eval`, `Aludel.ExUnit`, or `A
 
 ## Related Pages
 
+- [Generated Red-Team Cases](./Generated-Red-Team-Cases)
 - [Datasets](./Datasets)
 - [Evaluation Suites](./Evaluation-Suites)
 - [Judge Catalog](./Judge-Catalog)
