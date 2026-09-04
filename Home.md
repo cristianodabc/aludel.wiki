@@ -7,7 +7,8 @@ flowchart LR
     A[Design Prompt] --> B[Run Across Providers]
     B --> C[Review Responses]
     C --> D[Validate With Test Suites]
-    D --> E[Track Cost, Latency, and Version History]
+    D --> E[Reuse Datasets and Gate CI]
+    E --> F[Analyze and Improve Prompt Versions]
 ```
 
 ## What Is Forged Here
@@ -16,10 +17,12 @@ flowchart LR
 - Native provider calls or app-callback execution against your real workflow
 - Versioned prompt templates with `{{variable}}` interpolation
 - Repeatable evaluation suites with string, field, and deep JSON assertions
+- Reusable single-turn and multi-turn datasets with provenance and metadata filters
 - Optional document attachments for suite test cases
 - Separate typed project groupings for prompts and suites
-- PostgreSQL-backed metrics for latency, tokens, execution state, and estimated cost
-- Copy actions and raw JSON exports for run and suite inspection
+- Rolling quality, cost, latency, stability, regression, and Pareto analysis
+- Failure-grounded prompt suggestions with explicit acceptance or dismissal
+- Copy actions, raw exports, and headless CI execution
 - Configurable document storage backends for local development and cloud deployments
 
 ## The Workbench
@@ -28,13 +31,24 @@ flowchart LR
 
 - [Installation](./Installation) - How to light the furnace: embedded, standalone, Docker, and storage setup
 - [Quick Start](./Quick-Start) - The first working loop, from provider setup to results
-- [Providers](./Providers) - The available reagents: OpenAI, Anthropic, Google Gemini, and Ollama
+- [Providers](./Providers) - OpenAI, Anthropic, Google Gemini, Ollama, xAI, Groq, and OpenRouter
+- [Demo Data](./Demo-Data) - Populate every major workflow with deterministic examples
+
+### Use the Features
+
+- [Prompts](./Prompts) - Templates, projects, immutable versions, diffs, and suggestions
+- [Runs and Execution](./Runs-and-Execution) - Multi-provider runs, callback mode, status, and artifacts
+- [Evaluation Suites](./Evaluation-Suites) - Assertions, imports, documents, retries, and suite history
+- [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
+- [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
+- [Exports and CI](./Exports-and-CI) - JSON/CSV exports and `mix aludel.eval`
+- [Documents and Storage](./Documents-and-Storage) - File validation, conversion, local storage, S3, and GCS
+- [Embedding and Access](./Embedding-and-Access) - Router options, host authentication, resolvers, CSP, and read-only access
 
 ### Understand the System
 
 - [Architecture](./Architecture) - The chambers, conduits, and execution flow beneath the surface
 - [Data Model](./Data-Model) - Core entities, relationships, and storage choices
-- [Prompts](./Prompts) - Template syntax, versioning, and the prompt lifecycle
 - [Roadmap](./Roadmap) - Milestones, priorities, and the next stages of the workbench
 
 ## Suggested Path
@@ -42,8 +56,12 @@ flowchart LR
 1. [Installation](./Installation)
 2. [Quick Start](./Quick-Start)
 3. [Providers](./Providers)
-4. [Architecture](./Architecture)
-5. [Data Model](./Data-Model)
+4. [Evaluation Suites](./Evaluation-Suites)
+5. [Datasets](./Datasets)
+6. [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
+7. [Embedding and Access](./Embedding-and-Access)
+8. [Architecture](./Architecture)
+9. [Data Model](./Data-Model)
 
 ## Community
 

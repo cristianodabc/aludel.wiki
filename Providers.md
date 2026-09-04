@@ -2,12 +2,15 @@ Aludel supports cloud and local providers through a shared configuration model, 
 
 ## Comparison
 
-| Provider | Deployment | API Key | Best Fit | Vision Support |
-|----------|------------|---------|----------|----------------|
-| OpenAI | Cloud | Required | Fast setup and broad model coverage | Yes, with PDF-to-image conversion |
-| Anthropic | Cloud | Required | Strong long-form and document workflows | Yes, with native PDF support |
-| Google Gemini | Cloud | Required | Broad hosted model coverage with Gemini | Yes |
-| Ollama | Local | Not required | Local development and private evaluation | Yes, via ImageMagick conversion |
+| Provider | Deployment | API Key | Example demo model |
+|----------|------------|---------|--------------------|
+| OpenAI | Cloud | Required | `gpt-4o` |
+| Anthropic | Cloud | Required | `claude-sonnet-4-5-20250929` |
+| Google Gemini | Cloud | Required | `gemini-2.5-flash` |
+| Ollama | Local | Not required | `llama3.2` |
+| xAI | Cloud | Required | `grok-4-0709` |
+| Groq | Cloud | Required | `llama-3.3-70b-versatile` |
+| OpenRouter | Cloud | Required | `anthropic/claude-sonnet-4` |
 
 ## Configuration Shape
 
@@ -15,7 +18,7 @@ All providers follow the same top-level shape, which keeps the outer vessel fami
 
 ```json
 {
-  "provider": "openai | anthropic | google | ollama",
+  "provider": "openai | anthropic | google | ollama | xai | groq | openrouter",
   "model": "provider-specific-model",
   "config": {},
   "pricing": null
@@ -94,20 +97,50 @@ ollama pull llama3.1:8b
 }
 ```
 
+### xAI
+
+Requires `XAI_API_KEY`.
+
+```json
+{
+  "provider": "xai",
+  "model": "grok-4-0709",
+  "config": {"temperature": 0.7}
+}
+```
+
+### Groq
+
+Requires `GROQ_API_KEY`.
+
+```json
+{
+  "provider": "groq",
+  "model": "llama-3.3-70b-versatile",
+  "config": {"temperature": 0.7}
+}
+```
+
+### OpenRouter
+
+Requires `OPENROUTER_API_KEY`. Model IDs retain the upstream provider prefix.
+
+```json
+{
+  "provider": "openrouter",
+  "model": "anthropic/claude-sonnet-4",
+  "config": {"temperature": 0.7}
+}
+```
+
 ## Common Parameters
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `temperature` | float | 0.7 | Randomness (0.0-2.0) |
-| `max_tokens` | integer | 1000 | Max output length |
-| `top_p` | float | 1.0 | Nucleus sampling |
+| Parameter | Providers | Default | Description |
+|-----------|-----------|---------|-------------|
+| `temperature` | All | OpenAI/Google/xAI/Groq/OpenRouter: `0.7`; Anthropic: `0.5`; Ollama: `0.8` | Sampling temperature passed to ReqLLM |
+| `max_tokens` | Hosted providers | OpenAI: `1000`; Anthropic/Google/xAI/Groq/OpenRouter: `1024` | Maximum requested output length |
 
-Additional provider-specific parameters:
-
-- OpenAI: `frequency_penalty`, `presence_penalty`, `seed`
-- Anthropic: `top_k`
-- Google Gemini: provider-specific model controls supported by the Google adapter
-- Ollama: `num_ctx`, `num_predict`, `repeat_penalty`
+Provider configuration is stored as JSON. The included adapters currently read the keys above; other keys are retained but are not forwarded automatically.
 
 ## API Keys
 
@@ -117,7 +150,16 @@ Keys are read from the environment and are not stored in the database:
 export OPENAI_API_KEY=sk-...
 export ANTHROPIC_API_KEY=sk-ant-...
 export GOOGLE_API_KEY=...
+export XAI_API_KEY=...
+export GROQ_API_KEY=...
+export OPENROUTER_API_KEY=...
 ```
+
+Keys are supplied through runtime configuration and are not stored in provider rows.
+
+## Model Discovery
+
+Provider forms read LLMDB and show only chat or text-generation models. Active models are the default list; deprecated models remain available for existing configurations. Choose **Custom model** when a compatible model ID is not yet in the catalog.
 
 ## Cost Tracking
 
@@ -137,3 +179,5 @@ fetch_models(provider_type)
 fetch_model_groups(provider_type)
 default_pricing(provider, model)
 ```
+
+See [Documents and Storage](./Documents-and-Storage) for provider document handling and [Runs and Execution](./Runs-and-Execution) for native and callback dispatch.

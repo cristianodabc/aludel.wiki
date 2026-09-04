@@ -5,7 +5,7 @@ Aludel can run embedded in an existing Phoenix app, as a standalone dashboard, o
 - Elixir 1.17+
 - PostgreSQL 12+
 - ImageMagick (optional, for PDF conversion)
-- A provider API key for OpenAI, Anthropic, or Google Gemini if you are not using only Ollama
+- A provider API key for each hosted provider you use; Ollama does not require one
 
 Aludel depends on PostgreSQL-specific features, including `JSONB`, `percentile_disc()`, and `DATE()`-based aggregations. SQLite and MySQL are not supported.
 
@@ -18,7 +18,7 @@ Use this path when you want Aludel mounted inside an existing Phoenix applicatio
 ```elixir
 def deps do
   [
-    {:aludel, "~> 0.2"}
+    {:aludel, "~> 0.6.1"}
   ]
 end
 ```
@@ -54,7 +54,7 @@ if Mix.env() == :dev do
 end
 ```
 
-`aludel_dashboard/2` also supports options such as `:resolver`, `:on_mount`, `:socket_path`, `:transport`, and `:logo_path` if your host app needs custom auth or routing behavior.
+`aludel_dashboard/2` also supports `:as`, `:aludel_name`, `:resolver`, `:on_mount`, `:socket_path`, `:transport`, `:logo_path`, and `:csp_nonce_assign_key`. See [Embedding and Access](./Embedding-and-Access) for examples.
 
 ### 5. Configure provider keys
 
@@ -64,7 +64,10 @@ In `config/runtime.exs`:
 config :aludel, :llm,
   openai_api_key: System.get_env("OPENAI_API_KEY"),
   anthropic_api_key: System.get_env("ANTHROPIC_API_KEY"),
-  google_api_key: System.get_env("GOOGLE_API_KEY")
+  google_api_key: System.get_env("GOOGLE_API_KEY"),
+  xai_api_key: System.get_env("XAI_API_KEY"),
+  groq_api_key: System.get_env("GROQ_API_KEY"),
+  openrouter_api_key: System.get_env("OPENROUTER_API_KEY")
 ```
 
 ### 6. Configure document storage
@@ -131,7 +134,7 @@ mix ecto.create
 mix ecto.migrate
 ```
 
-To load sample prompts, providers, and suites:
+To load deterministic prompts, all seven providers, datasets, suites, runs, artifacts, failures, and 60 days of analytics:
 
 ```bash
 mix aludel.seed
@@ -144,6 +147,14 @@ mix phx.server
 ```
 
 Access at `http://localhost:4000`.
+
+The standalone release supports optional HTTP Basic Authentication and read-only access:
+
+```bash
+export BASIC_AUTH_USER=admin
+export BASIC_AUTH_PASS=change-me
+export READ_ONLY=true
+```
 
 ## Docker Deployment
 
@@ -164,6 +175,9 @@ SECRET_KEY_BASE=your_secret_key_here
 OPENAI_API_KEY=sk-...
 ANTHROPIC_API_KEY=sk-ant-...
 GOOGLE_API_KEY=...
+XAI_API_KEY=...
+GROQ_API_KEY=...
+OPENROUTER_API_KEY=...
 PHX_HOST=localhost
 ```
 
@@ -181,6 +195,9 @@ This builds the standalone app image from `standalone/Dockerfile`, starts Postgr
 export OPENAI_API_KEY=sk-...
 export ANTHROPIC_API_KEY=sk-ant-...
 export GOOGLE_API_KEY=...
+export XAI_API_KEY=...
+export GROQ_API_KEY=...
+export OPENROUTER_API_KEY=...
 # Ollama: no API key required
 ```
 
@@ -195,4 +212,6 @@ mix precommit
 
 - [Quick Start](./Quick-Start)
 - [Providers](./Providers)
+- [Embedding and Access](./Embedding-and-Access)
+- [Documents and Storage](./Documents-and-Storage)
 - [Architecture](./Architecture)

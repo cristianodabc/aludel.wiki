@@ -5,8 +5,9 @@ flowchart LR
     A[Configure Providers] --> B[Create Prompt]
     B --> C[Choose Native or App Callback Execution]
     C --> D[Run Across Models]
-    D --> E[Create Test Suite]
-    E --> F[Track Evolution and Export Results]
+    D --> E[Create or Reuse a Dataset]
+    E --> F[Create Test Suite]
+    F --> G[Track Evolution and Export Results]
 ```
 
 ## 1. Configure Providers
@@ -52,6 +53,8 @@ In callback mode, token, latency, and cost fields may be absent. The run views s
 
 ## 4. Create a Test Suite
 
+Optionally create a reusable dataset first. Dataset entries can carry variables, multi-turn messages, assertions, and metadata; populating a suite records provenance and skips entries already imported.
+
 Turn an ad hoc prompt into something you can assay repeatedly:
 
 ```json
@@ -96,4 +99,7 @@ Run and suite result pages also include copy actions and raw JSON export endpoin
 
 - [Prompts](./Prompts) for template syntax and versioning
 - [Providers](./Providers) for provider-specific options
+- [Datasets](./Datasets) for reusable evaluation inputs
+- [Evaluation Suites](./Evaluation-Suites) for assertion and retry examples
+- [Exports and CI](./Exports-and-CI) for automation
 - [Architecture](./Architecture) for the execution model behind the UI

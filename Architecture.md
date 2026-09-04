@@ -24,11 +24,12 @@ flowchart LR
 | Context | Responsibility |
 |---------|----------------|
 | `Projects` | Typed project containers for prompts and suites |
-| `Prompts` | Prompt records, prompt versions, and evolution metrics |
+| `Prompts` | Prompt records, immutable versions, evolution metrics, Pareto analysis, and suggestions |
 | `Runs` | Prompt execution across one or more providers |
 | `Evals` | Test suites, assertions, and evaluation orchestration |
+| `Datasets` | Reusable ordered single-turn and multi-turn evaluation examples |
 | `Providers` | Provider configuration and model selection |
-| `Stats` | Aggregated metrics such as latency, cost, and success rate |
+| `Stats` | Rolling quality, latency, cost, stability, and regression metrics |
 | `Execution` | Shared boundary for native provider calls and host-app callbacks |
 
 ## Interface Layer
@@ -47,6 +48,9 @@ Current implementations:
 - `Aludel.Interfaces.LLM.Providers.Anthropic`
 - `Aludel.Interfaces.LLM.Providers.Google`
 - `Aludel.Interfaces.LLM.Providers.Ollama`
+- `Aludel.Interfaces.LLM.Providers.XAI`
+- `Aludel.Interfaces.LLM.Providers.Groq`
+- `Aludel.Interfaces.LLM.Providers.OpenRouter`
 
 Each provider adapter normalizes output into a common result shape with:
 
@@ -55,6 +59,8 @@ Each provider adapter normalizes output into a common result shape with:
 - `output_tokens`
 - `latency_ms`
 - `cost_usd`
+- `metadata`
+- normalized execution artifacts
 
 ### Execution Boundary
 
@@ -126,7 +132,7 @@ Suite execution repeats that same fire under controlled conditions, so prompts c
 ```mermaid
 flowchart TD
     A[LiveView starts suite run]
-    B[Evals.run_suite/2]
+    B[Evals.execute_suite/3]
     C[Iterate test cases]
     D[Load and prepare document attachments]
     E[Execute prompt via provider adapters]
@@ -137,6 +143,14 @@ flowchart TD
     A --> B --> C --> D --> E --> F --> C
     C -->|all test cases processed| G --> H
 ```
+
+### Dataset Population
+
+Dataset entries are copied into a suite transactionally and in position order. Each copied test case keeps `source_dataset_entry_id`, and a uniqueness constraint makes repeated population idempotent for that suite.
+
+### Prompt Optimization
+
+Evolution metrics feed suite-scoped Pareto analysis and failure reflection. Reflection gathers bounded failed-result evidence, calls the selected provider, validates variable preservation, and persists a pending suggestion. Only explicit acceptance creates a new prompt version.
 
 ## Deployment Modes
 
@@ -149,5 +163,6 @@ flowchart TD
 - Add a document converter by implementing `Aludel.Interfaces.DocumentConverter.Behaviour`
 - Add a storage backend by implementing the `put/4`, `get/2`, and `delete/2` adapter callbacks used by `Aludel.Storage`
 - Add a host-app execution path by implementing `Aludel.Executor`
+- Add an evaluation metric by implementing `Aludel.Evals.Metric` and registering its type
 
 See [Data Model](./Data-Model) for entity relationships and storage details.

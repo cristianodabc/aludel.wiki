@@ -16,6 +16,13 @@ erDiagram
     prompt_versions ||--o{ suite_runs : evaluates
     providers ||--o{ run_results : powers
     providers ||--o{ suite_runs : evaluates_with
+    datasets ||--o{ dataset_entries : contains
+    dataset_entries ||--o{ test_cases : sources
+    prompts ||--o{ prompt_suggestions : improves
+    prompt_versions ||--o{ prompt_suggestions : sources
+    prompt_versions ||--o{ prompt_suggestions : accepts
+    suites ||--o{ prompt_suggestions : grounds
+    providers ||--o{ prompt_suggestions : generates
 
     projects {
         id id
@@ -67,6 +74,7 @@ erDiagram
         integer latency_ms
         float cost_usd
         json metadata
+        json artifacts
         string status
         string error
         datetime started_at
@@ -98,8 +106,11 @@ erDiagram
     test_cases {
         id id
         id suite_id
+        id source_dataset_entry_id
         json variable_values
-        json assertions
+        json[] messages
+        json[] assertions
+        json metadata
         datetime inserted_at
         datetime updated_at
     }
@@ -127,6 +138,47 @@ erDiagram
         decimal avg_cost_usd
         integer avg_latency_ms
         decimal avg_score
+        decimal total_cost_usd
+        integer cost_sample_count
+        integer total_latency_ms
+        integer latency_sample_count
+        datetime inserted_at
+        datetime updated_at
+    }
+
+    datasets {
+        id id
+        string name
+        string description
+        json metadata
+        datetime inserted_at
+        datetime updated_at
+    }
+
+    dataset_entries {
+        id id
+        id dataset_id
+        string name
+        json variable_values
+        json[] messages
+        json[] assertions
+        json metadata
+        integer position
+        datetime inserted_at
+        datetime updated_at
+    }
+
+    prompt_suggestions {
+        id id
+        id prompt_id
+        id source_version_id
+        id accepted_version_id
+        id suite_id
+        id provider_id
+        string suggested_template
+        string rationale
+        json failure_summary
+        string status
         datetime inserted_at
         datetime updated_at
     }
@@ -191,6 +243,7 @@ field :output_tokens, :integer
 field :latency_ms, :integer
 field :cost_usd, :float
 field :metadata, :map
+field :artifacts, :map
 field :status, Ecto.Enum, values: [:pending, :running, :completed, :error]
 field :error, :string
 field :started_at, :utc_datetime
@@ -199,13 +252,13 @@ belongs_to :run
 belongs_to :provider
 ```
 
-Each run result captures provider-specific output plus execution metrics. In callback mode it can also persist arbitrary JSON-encodable `metadata`, and any missing metrics remain `nil` instead of forcing placeholder values.
+Each run result captures provider-specific output plus execution metrics. In callback mode it can also persist arbitrary JSON-encodable `metadata`, and any missing metrics remain `nil` instead of forcing placeholder values. The `artifacts` map records normalized execution inputs, output, metrics, and bounded errors.
 
 ### providers
 
 ```elixir
 field :name, :string
-field :provider, Ecto.Enum, values: [:openai, :anthropic, :ollama, :google]
+field :provider, Ecto.Enum, values: [:openai, :anthropic, :ollama, :google, :xai, :groq, :openrouter]
 field :model, :string
 field :config, :map
 field :pricing, :map
@@ -230,7 +283,10 @@ Suites validate a single prompt across many scenarios. Like prompts, they can op
 ```elixir
 field :variable_values, :map
 field :assertions, {:array, :map}
+field :messages, {:array, :map}, default: []
+field :metadata, :map, default: %{}
 belongs_to :suite
+belongs_to :source_dataset_entry, DatasetEntry
 has_many :documents, TestCaseDocument
 ```
 
@@ -259,6 +315,10 @@ field :failed, :integer
 field :avg_cost_usd, :decimal
 field :avg_latency_ms, :integer
 field :avg_score, :decimal
+field :total_cost_usd, :decimal
+field :cost_sample_count, :integer
+field :total_latency_ms, :integer
+field :latency_sample_count, :integer
 belongs_to :suite
 belongs_to :prompt_version
 belongs_to :provider
@@ -266,11 +326,20 @@ belongs_to :provider
 
 Suite runs record the aggregate result of executing every test case in a suite against a specific prompt version and provider. Individual result maps can include assertion result detail, per-test structured-output scores, retry metadata, and callback metadata, while the row-level `avg_score` summarizes structured-output quality across the run.
 
+### datasets and dataset_entries
+
+Datasets hold reusable ordered examples. Entries can carry variable maps, multi-turn messages, assertions, and arbitrary metadata. Copying an entry into a suite sets `source_dataset_entry_id`; the suite keeps an independent snapshot after import.
+
+### prompt_suggestions
+
+Prompt suggestions preserve the source prompt/version, grounding suite, generating provider, proposed template, rationale, summarized failures, and decision status. Status values are `pending`, `accepted`, and `dismissed`. An accepted suggestion links to the immutable prompt version it created.
+
 ## Storage Characteristics
 
 - Structured tables preserve prompt lineage, suite history, and provider associations.
 - Flexible fields such as `variable_values`, `assertions`, `results`, and provider `config` are stored as map-like JSON data.
 - Prompt versions and suite runs support historical comparison across providers, latency, cost, pass rates, and structured-output scores.
+- Dataset provenance and suggestion decision links keep reuse and optimization auditable.
 - Uploaded suite documents live behind a storage adapter. Development defaults to local storage, while production uses AWS S3 or Google Cloud Storage.
 
 ## Query Examples

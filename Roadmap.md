@@ -1,4 +1,4 @@
-Aludel's roadmap follows the major product themes visible in the repository history and changelog. The aim is to strengthen the workbench in layers: first smooth the core user experience, then harden execution and architecture, then expand evaluation depth, analytics, and optimization.
+Aludel's roadmap follows the major product themes visible in the repository history and changelog. This page preserves the original milestone intent while distinguishing shipped work from future direction. Current issue and milestone status on GitHub is authoritative.
 
 ## Recently Shipped
 
@@ -9,8 +9,17 @@ The current `main` branch has already landed several capabilities that were prev
 - Raw JSON exports for run and suite results
 - Result copy actions plus support for nullable callback metrics and metadata
 - Configurable document storage backends for local, AWS S3, and Google Cloud Storage
+- Reusable single-turn and multi-turn datasets with provenance and idempotent suite population
+- Rolling dashboard analytics, evolution deltas, regression/stability signals, and Pareto analysis
+- Failure-grounded prompt suggestions with explicit acceptance and dismissal
+- xAI, Groq, and OpenRouter provider support alongside OpenAI, Anthropic, Google Gemini, and Ollama
+- Deterministic demo coverage across all major workflows
+
+For the current product surface, see [Home](./Home). For active work, use [GitHub milestones](https://github.com/ccarvalho-eng/aludel/milestones) and [open issues](https://github.com/ccarvalho-eng/aludel/issues).
 
 ## Milestone Overview
+
+The sections below are the historical plans attached to named milestones. Many of their tracked issues have since shipped; the links retain their status and discussion.
 
 ### [v0.1 Apprentice](https://github.com/ccarvalho-eng/aludel/milestone/1)
 **The Cauldron Awakens**  

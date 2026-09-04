@@ -1,0 +1,82 @@
+Suite test cases can attach documents without storing the file bytes in PostgreSQL. Aludel validates uploads, records metadata and a storage reference, then loads content only for execution.
+
+## Supported Files
+
+- PDF
+- PNG
+- JPEG
+- JSON
+- CSV
+- plain text
+
+Validation checks the claimed content type against signatures or valid text/JSON content before persistence.
+
+## Storage Flow
+
+```mermaid
+flowchart LR
+    U[Upload] --> V[Validate]
+    V --> S[Storage adapter]
+    S --> M[(Document metadata in PostgreSQL)]
+    S --> B[(Local, S3, or GCS bytes)]
+    M --> E[Suite execution]
+    B --> E
+```
+
+Document rows store filename, content type, size, storage key, and backend. Deletes remove both the database row and the external object.
+
+## Local Development
+
+```elixir
+config :aludel, Aludel.Storage,
+  adapter: Aludel.Interfaces.Storage.Adapters.Local,
+  backends: [{Aludel.Interfaces.Storage.Adapters.Local, root: "tmp/aludel_uploads"}]
+```
+
+The default local root is an operating-system temporary directory.
+
+## AWS S3
+
+```bash
+export ALUDEL_STORAGE_BACKEND=aws
+export AWS_S3_BUCKET=aludel-uploads
+export AWS_REGION=us-east-1
+export AWS_ACCESS_KEY_ID=...
+export AWS_SECRET_ACCESS_KEY=...
+```
+
+The AWS adapter uses ExAws S3. Use an identity limited to the configured bucket and required object actions.
+
+## Google Cloud Storage
+
+```bash
+export ALUDEL_STORAGE_BACKEND=gcs
+export GCS_BUCKET=aludel-uploads
+export GOOGLE_APPLICATION_CREDENTIALS=/path/to/service-account.json
+export GCS_USER_PROJECT=optional-requester-pays-project
+```
+
+`GOOGLE_APPLICATION_CREDENTIALS_JSON` is also supported. The adapter uses Goth and Google application credentials. Set `GCS_USER_PROJECT` only for requester-pays buckets.
+
+## PDF Conversion
+
+Anthropic supports native PDF input. Provider paths that require images use the document converter:
+
+```elixir
+config :aludel, :document_converter,
+  adapter: Aludel.Interfaces.DocumentConverter.Adapters.Imagemagick
+```
+
+The included adapter renders the first page at 150 DPI as PNG and removes its temporary files. ImageMagick v7 or later must be installed.
+
+## Custom Backends
+
+Implement `Aludel.Interfaces.Storage.Behaviour` for another object store. The adapter receives a storage key, bytes, content type, and backend configuration for writes, and exposes get/delete operations for later execution and cleanup.
+
+Implement `Aludel.Interfaces.DocumentConverter.Behaviour` when document transformation needs another tool or supports additional formats.
+
+## Related Pages
+
+- [Evaluation Suites](./Evaluation-Suites)
+- [Installation](./Installation)
+- [Architecture](./Architecture)

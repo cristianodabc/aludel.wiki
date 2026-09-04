@@ -54,10 +54,14 @@ Provide variable values as map:
 
 Edits create immutable versions automatically when the template changes. The current prompt body is always represented by the latest `PromptVersion`, while older versions remain available for comparison.
 
-Version comparison available in **Evolution** tab:
-- Success rate by version
-- Latency/cost trends
-- Test suite performance
+The prompt detail page can compare any two versions side by side. The **Evolution** page adds:
+
+- pass rate and structured-output score by version
+- cost and latency trends overall or by provider
+- version-over-version deltas and regression/stability signals
+- suite-scoped quality/cost/latency Pareto analysis
+- failure-grounded prompt suggestions with explicit accept or dismiss decisions
+- JSON and CSV exports
 
 ## Tags and Projects
 
@@ -71,6 +75,14 @@ Aludel.Prompts.create_prompt(%{project_id: project.id, ...})
 ```
 
 Projects are typed. Prompt screens create and display `:prompt` projects, while suite screens use separate `:suite` projects.
+
+Prompt index filters apply before pagination and preserve project, search, and tag selections in the URL. Projects can be created, renamed, expanded, filtered, and deleted from the catalog.
+
+## Failure Reflection
+
+When a suite has failed results, open **Evolution**, select the suite and a provider, and generate a suggestion. Aludel sends bounded failure evidence to the selected provider and requires the response to preserve the source template variables.
+
+A suggestion records its proposed template, rationale, failure summary, source version, suite, provider, and status. Accepting creates a new immutable version; dismissing preserves the decision without changing the prompt.
 
 ## API Reference
 
@@ -91,3 +103,5 @@ get_prompt_version!(id)
 # Variables
 extract_variables(template)
 ```
+
+See [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) for the complete comparison workflow.
