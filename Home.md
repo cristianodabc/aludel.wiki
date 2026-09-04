@@ -18,6 +18,7 @@ flowchart LR
 - Versioned prompt templates with `{{variable}}` interpolation
 - Repeatable evaluation suites with string, field, deep JSON, and model-based rubric assertions
 - Bounded repeated sampling with configurable pass reducers and complete attempt evidence
+- Immutable versioned quality policies for pass rate, evaluator score, cost, and latency gates
 - Reusable single-turn and multi-turn datasets with provenance and metadata filters
 - Optional document attachments for suite test cases
 - Separate typed project groupings for prompts and suites
@@ -45,6 +46,7 @@ flowchart LR
 - [Rubric Judges](./Rubric-Judges) - Score semantic quality with custom criteria and a separate judge provider
 - [Judge Catalog](./Judge-Catalog) - Versioned correctness, relevance, faithfulness, safety, refusal, PII, and hallucination templates
 - [Repeated Sampling](./Repeated-Sampling) - Reduce multiple model attempts into reliable suite decisions
+- [Quality Policies](./Quality-Policies) - Gate suites by quality, metadata groups, evaluator score, cost, and latency
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
 - [Exports and CI](./Exports-and-CI) - JSON/CSV exports and `mix aludel.eval`

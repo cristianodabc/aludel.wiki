@@ -21,6 +21,7 @@ Suite exports include:
 - every output and assertion result
 - token, cost, latency, callback metadata, and artifacts
 - retry count and retry time
+- immutable quality policy definition, version, outcome, and rule evidence when configured
 
 The response is downloaded as `suite-run-<id>.json`.
 
@@ -52,6 +53,12 @@ The task emits one versioned JSON envelope:
   "suite_id": "SUITE_ID",
   "prompt_version_id": "PROMPT_VERSION_ID",
   "provider_id": "PROVIDER_ID",
+  "quality_policy": {
+    "policy_version": 3,
+    "status": "passed",
+    "passed": true,
+    "rules": []
+  },
   "summary": {
     "passed": 2,
     "failed": 0,
@@ -65,7 +72,9 @@ The task emits one versioned JSON envelope:
 }
 ```
 
-It exits unsuccessfully when:
+When a suite has a quality policy, the top-level `status` is the policy's `passed`, `failed`, `invalid`, or `unavailable` outcome. The task exits unsuccessfully unless that status is `passed`.
+
+Without a quality policy, it exits unsuccessfully when:
 
 - required or valid arguments are missing
 - a target does not exist
@@ -73,6 +82,8 @@ It exits unsuccessfully when:
 - suite execution fails
 - the suite has no test cases
 - any test case fails
+
+See [Quality Policies](./Quality-Policies) for rule configuration, missing-evidence behavior, and retry semantics.
 
 ## CI Example
 
@@ -95,5 +106,6 @@ Keep credentials in the CI platform's secret store and use stable IDs from the t
 ## Related Pages
 
 - [Evaluation Suites](./Evaluation-Suites)
+- [Quality Policies](./Quality-Policies)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Runs and Execution](./Runs-and-Execution)

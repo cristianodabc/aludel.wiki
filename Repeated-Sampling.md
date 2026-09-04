@@ -84,6 +84,7 @@ Start with three or five samples for unstable cases, keep deterministic checks a
 ## Related Pages
 
 - [Evaluation Suites](./Evaluation-Suites)
+- [Quality Policies](./Quality-Policies)
 - [Runs and Execution](./Runs-and-Execution)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Exports and CI](./Exports-and-CI)

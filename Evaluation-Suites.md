@@ -122,6 +122,8 @@ Retry a single result when a transient provider failure or nondeterministic answ
 
 For variable model output, execute each test case more than once and reduce the attempts with `:all`, `:any`, strict `:majority`, or a minimum pass rate. See [Repeated Sampling](./Repeated-Sampling) for examples, result fields, and retry semantics.
 
+Attach an immutable quality policy when a suite should enforce overall or metadata-group pass rates, evaluator scores, total cost, or average latency. Suite runs snapshot the latest policy version and single-case retries preserve that original contract. See [Quality Policies](./Quality-Policies).
+
 ## Exports and Automation
 
 Suite pages export raw JSON with assertion details, callback metadata, artifacts, and retry information. `mix aludel.eval` executes the same suite path for CI. See [Exports and CI](./Exports-and-CI).
@@ -134,5 +136,6 @@ Suite pages export raw JSON with assertion details, callback metadata, artifacts
 - [Rubric Judges](./Rubric-Judges)
 - [Judge Catalog](./Judge-Catalog)
 - [Repeated Sampling](./Repeated-Sampling)
+- [Quality Policies](./Quality-Policies)
 - [Documents and Storage](./Documents-and-Storage)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
