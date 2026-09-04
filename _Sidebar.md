@@ -17,6 +17,7 @@
 - [Judge Catalog](./Judge-Catalog)
 - [Repeated Sampling](./Repeated-Sampling)
 - [Quality Policies](./Quality-Policies)
+- [Evaluation Reporters](./Evaluation-Reporters)
 - [Datasets](./Datasets)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Exports and CI](./Exports-and-CI)

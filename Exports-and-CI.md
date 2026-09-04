@@ -42,12 +42,12 @@ mix aludel.eval \
   --provider-id PROVIDER_ID
 ```
 
-The task emits one versioned JSON envelope:
+The task emits one schema-version-2 JSON envelope by default:
 
 ```json
 {
   "type": "aludel_eval",
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "passed",
   "suite_run_id": "SUITE_RUN_ID",
   "suite_id": "SUITE_ID",
@@ -66,7 +66,11 @@ The task emits one versioned JSON envelope:
     "pass_rate": 100.0,
     "avg_score": "100.0",
     "avg_cost_usd": "0.0012",
-    "avg_latency_ms": 420
+    "avg_latency_ms": 420,
+    "total_cost_usd": "0.0024",
+    "cost_sample_count": 2,
+    "total_latency_ms": 840,
+    "latency_sample_count": 2
   },
   "results": []
 }
@@ -84,6 +88,23 @@ Without a quality policy, it exits unsuccessfully when:
 - any test case fails
 
 See [Quality Policies](./Quality-Policies) for rule configuration, missing-evidence behavior, and retry semantics.
+
+## Reporter Formats
+
+Use `--format` to select `console`, `json`, `junit`, or `github`. Add `--output PATH` to write a report to a file, `--pretty` to pretty-print JSON, and JUnit-only `--include-output` when the CI artifact is appropriate for generated responses.
+
+```bash
+mix aludel.eval \
+  --suite-id SUITE_ID \
+  --prompt-version-id PROMPT_VERSION_ID \
+  --provider-id PROVIDER_ID \
+  --format junit \
+  --output aludel-junit.xml
+```
+
+The task writes a completed evaluation report before returning a nonzero exit for a failed, invalid, or unavailable quality decision. Argument and execution errors remain JSON error envelopes.
+
+See [Evaluation Reporters](./Evaluation-Reporters) for examples of every format and the custom reporter behavior.
 
 ## CI Example
 
@@ -107,5 +128,6 @@ Keep credentials in the CI platform's secret store and use stable IDs from the t
 
 - [Evaluation Suites](./Evaluation-Suites)
 - [Quality Policies](./Quality-Policies)
+- [Evaluation Reporters](./Evaluation-Reporters)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Runs and Execution](./Runs-and-Execution)

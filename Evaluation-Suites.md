@@ -126,7 +126,7 @@ Attach an immutable quality policy when a suite should enforce overall or metada
 
 ## Exports and Automation
 
-Suite pages export raw JSON with assertion details, callback metadata, artifacts, and retry information. `mix aludel.eval` executes the same suite path for CI. See [Exports and CI](./Exports-and-CI).
+Suite pages export raw JSON with assertion details, callback metadata, artifacts, and retry information. `mix aludel.eval` executes the same suite path for CI. Completed runs can be rendered as console text, versioned JSON, JUnit XML, GitHub Actions annotations, or a custom format. See [Exports and CI](./Exports-and-CI) and [Evaluation Reporters](./Evaluation-Reporters).
 
 ## Related Pages
 
@@ -137,5 +137,6 @@ Suite pages export raw JSON with assertion details, callback metadata, artifacts
 - [Judge Catalog](./Judge-Catalog)
 - [Repeated Sampling](./Repeated-Sampling)
 - [Quality Policies](./Quality-Policies)
+- [Evaluation Reporters](./Evaluation-Reporters)
 - [Documents and Storage](./Documents-and-Storage)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
