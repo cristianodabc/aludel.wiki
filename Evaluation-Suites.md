@@ -99,6 +99,8 @@ Every suite run persists aggregate passed/failed counts, average score, average 
 
 Retry a single result when a transient provider failure or nondeterministic answer needs another attempt. Aludel replaces that result, recalculates aggregates, and records retry count and time without rerunning the other cases.
 
+For variable model output, execute each test case more than once and reduce the attempts with `:all`, `:any`, strict `:majority`, or a minimum pass rate. See [Repeated Sampling](./Repeated-Sampling) for examples, result fields, and retry semantics.
+
 ## Exports and Automation
 
 Suite pages export raw JSON with assertion details, callback metadata, artifacts, and retry information. `mix aludel.eval` executes the same suite path for CI. See [Exports and CI](./Exports-and-CI).
@@ -106,5 +108,6 @@ Suite pages export raw JSON with assertion details, callback metadata, artifacts
 ## Related Pages
 
 - [Datasets](./Datasets)
+- [Repeated Sampling](./Repeated-Sampling)
 - [Documents and Storage](./Documents-and-Storage)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)

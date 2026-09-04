@@ -11,6 +11,7 @@
 - [Providers](./Providers)
 - [Runs and Execution](./Runs-and-Execution)
 - [Evaluation Suites](./Evaluation-Suites)
+- [Repeated Sampling](./Repeated-Sampling)
 - [Datasets](./Datasets)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Exports and CI](./Exports-and-CI)

@@ -16,7 +16,8 @@ flowchart LR
 - Multi-provider prompt execution from one workspace
 - Native provider calls or app-callback execution against your real workflow
 - Versioned prompt templates with `{{variable}}` interpolation
-- Repeatable evaluation suites with string, field, and deep JSON assertions
+- Repeatable evaluation suites with string, field, deep JSON, and model-based rubric assertions
+- Bounded repeated sampling with configurable pass reducers and complete attempt evidence
 - Reusable single-turn and multi-turn datasets with provenance and metadata filters
 - Optional document attachments for suite test cases
 - Separate typed project groupings for prompts and suites
@@ -39,6 +40,7 @@ flowchart LR
 - [Prompts](./Prompts) - Templates, projects, immutable versions, diffs, and suggestions
 - [Runs and Execution](./Runs-and-Execution) - Multi-provider runs, callback mode, status, and artifacts
 - [Evaluation Suites](./Evaluation-Suites) - Assertions, imports, documents, retries, and suite history
+- [Repeated Sampling](./Repeated-Sampling) - Reduce multiple model attempts into reliable suite decisions
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
 - [Exports and CI](./Exports-and-CI) - JSON/CSV exports and `mix aludel.eval`
