@@ -20,6 +20,7 @@ flowchart LR
 - Bounded repeated sampling with configurable pass reducers and complete attempt evidence
 - Immutable versioned quality policies for pass rate, evaluator score, cost, and latency gates
 - Native ExUnit assertions for generated output and persisted suite quality gates
+- Versioned JSON and YAML suite manifests for scripts and CI
 - Console, versioned JSON, JUnit XML, GitHub annotation, and custom evaluation reporters
 - Reusable single-turn and multi-turn datasets with provenance and metadata filters
 - Optional document attachments for suite test cases
@@ -50,6 +51,7 @@ flowchart LR
 - [Repeated Sampling](./Repeated-Sampling) - Reduce multiple model attempts into reliable suite decisions
 - [Quality Policies](./Quality-Policies) - Gate suites by quality, metadata groups, evaluator score, cost, and latency
 - [ExUnit Evaluations](./ExUnit-Evaluations) - Assert inline output or execute and gate persisted suites from tests
+- [File-Based Suites](./File-Based-Suites) - Run persisted suites from versioned JSON or YAML manifests
 - [Evaluation Reporters](./Evaluation-Reporters) - Send one normalized result to local tools and CI systems
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection

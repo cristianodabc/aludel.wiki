@@ -33,7 +33,15 @@ Use JSON for structured downstream processing and CSV for spreadsheet analysis. 
 
 ## Headless Suite Execution
 
-Run one suite/version/provider combination:
+Run a versioned JSON or YAML suite manifest:
+
+```bash
+mix aludel.eval --file evals/support-answer.yaml
+```
+
+The manifest selects the persisted suite, prompt version, provider, and optional sampling policy. See [File-Based Suites](./File-Based-Suites) for the schema, every reducer, validation rules, and Elixir API.
+
+You can also run one suite/version/provider combination directly:
 
 ```bash
 mix aludel.eval \
@@ -151,6 +159,7 @@ Keep credentials in the CI platform's secret store and use stable IDs from the t
 - [Evaluation Suites](./Evaluation-Suites)
 - [Quality Policies](./Quality-Policies)
 - [ExUnit Evaluations](./ExUnit-Evaluations)
+- [File-Based Suites](./File-Based-Suites)
 - [Evaluation Reporters](./Evaluation-Reporters)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
 - [Runs and Execution](./Runs-and-Execution)

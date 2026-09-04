@@ -18,6 +18,7 @@
 - [Repeated Sampling](./Repeated-Sampling)
 - [Quality Policies](./Quality-Policies)
 - [ExUnit Evaluations](./ExUnit-Evaluations)
+- [File-Based Suites](./File-Based-Suites)
 - [Evaluation Reporters](./Evaluation-Reporters)
 - [Datasets](./Datasets)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)
