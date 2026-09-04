@@ -73,6 +73,27 @@ Deep comparison produces a field-level score:
 
 Extra fields in the actual output do not reduce the score. The default threshold is 100%. JSON metrics accept plain JSON or JSON inside a Markdown code fence.
 
+### Model-based rubric judges
+
+Use a custom rubric when the evaluation depends on meaning rather than an exact string or JSON shape:
+
+```json
+[
+  {
+    "type": "rubric_judge",
+    "rubric": "The answer must be factually correct, direct, and supported by the supplied evidence.",
+    "provider_id": "00000000-0000-0000-0000-000000000000",
+    "threshold": 85
+  }
+]
+```
+
+Replace the all-zero placeholder with the ID of a configured provider.
+
+See [Rubric Judges](./Rubric-Judges) for the full contract and [Judge Catalog](./Judge-Catalog) for seven versioned templates.
+
+Suite execution supplies every metric with normalized prompt, output, document, provider, and execution evidence. Every result distinguishes completed, errored, and unavailable evaluators. See [Metric Context](./Metric-Context) and [Evaluator Execution Details](./Evaluator-Execution-Details).
+
 ## File Imports
 
 CSV requires `input`, `expected`, and `assertion`; `notes` is optional:
@@ -108,6 +129,10 @@ Suite pages export raw JSON with assertion details, callback metadata, artifacts
 ## Related Pages
 
 - [Datasets](./Datasets)
+- [Metric Context](./Metric-Context)
+- [Evaluator Execution Details](./Evaluator-Execution-Details)
+- [Rubric Judges](./Rubric-Judges)
+- [Judge Catalog](./Judge-Catalog)
 - [Repeated Sampling](./Repeated-Sampling)
 - [Documents and Storage](./Documents-and-Storage)
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution)

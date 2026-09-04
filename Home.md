@@ -40,6 +40,10 @@ flowchart LR
 - [Prompts](./Prompts) - Templates, projects, immutable versions, diffs, and suggestions
 - [Runs and Execution](./Runs-and-Execution) - Multi-provider runs, callback mode, status, and artifacts
 - [Evaluation Suites](./Evaluation-Suites) - Assertions, imports, documents, retries, and suite history
+- [Metric Context](./Metric-Context) - Normalized prompt, output, document, provider, and execution evidence
+- [Evaluator Execution Details](./Evaluator-Execution-Details) - Lifecycle status, timing, model identity, usage, cost, and safe errors
+- [Rubric Judges](./Rubric-Judges) - Score semantic quality with custom criteria and a separate judge provider
+- [Judge Catalog](./Judge-Catalog) - Versioned correctness, relevance, faithfulness, safety, refusal, PII, and hallucination templates
 - [Repeated Sampling](./Repeated-Sampling) - Reduce multiple model attempts into reliable suite decisions
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
