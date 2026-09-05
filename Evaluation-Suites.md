@@ -94,6 +94,32 @@ See [Rubric Judges](./Rubric-Judges) for the full contract and [Judge Catalog](.
 
 Suite execution supplies every metric with normalized prompt, output, document, provider, and execution evidence. Every result distinguishes completed, errored, and unavailable evaluators. See [Metric Context](./Metric-Context) and [Evaluator Execution Details](./Evaluator-Execution-Details).
 
+### Evaluate assertions directly
+
+Use the same metric registry outside a persisted suite:
+
+```elixir
+alias Aludel.Evals.AssertionEvaluator
+alias Aludel.Evals.Metric.Context
+
+context =
+  Context.new("Mars",
+    rendered_input: "Which planet is known as the Red Planet?",
+    variables: %{"question" => "Which planet is known as the Red Planet?"}
+  )
+
+result =
+  AssertionEvaluator.evaluate(context, %{
+    "type" => "contains",
+    "value" => "Mars"
+  })
+
+true = result["passed"]
+100.0 = result["score"]
+```
+
+`Aludel.Evals.Metric.Registry.types/0` lists the built-in assertion identifiers, while `fetch/1` exposes their implementing modules for custom orchestration.
+
 ## File Imports
 
 CSV requires `input`, `expected`, and `assertion`; `notes` is optional:
