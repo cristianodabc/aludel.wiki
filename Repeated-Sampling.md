@@ -1,8 +1,24 @@
 Repeated sampling makes suite decisions more reliable when model output varies between otherwise identical requests. Aludel executes each test case a bounded number of times, preserves every ordered attempt, and reduces those attempts into one test case result.
 
+| Interface | Configure sampling | Inspect results |
+|---|---|---|
+| Dashboard | Suite run panel | Expandable aggregate and attempt history |
+| Mix CLI | JSON or YAML suite manifest | Selected reporter or exported report |
+| ExUnit | Suite assertion options | Failure output and persisted suite run |
+| Elixir API | `execute_suite/4` options | `SuiteRun.results` |
+
 ## Run a Sampled Suite
 
-Pass `:samples` and `:reducer` to `Aludel.Evals.execute_suite/4`:
+In the dashboard, open a suite and configure the run panel:
+
+1. Set **Attempts per test case** from 1 through 20.
+2. Choose whether all attempts, any attempt, or a strict majority must pass, or select a minimum pass rate.
+3. For a minimum pass rate, enter a percentage from 0 through 100.
+4. Run the suite. Expand the sampling summary on a test case result to inspect every ordered attempt.
+
+The dashboard shows the request multiplier before execution. Each sample is one evaluated-provider request per test case, before any model-based assertion requests.
+
+For the Elixir API, pass `:samples` and `:reducer` to `Aludel.Evals.execute_suite/4`:
 
 ```elixir
 {:ok, suite_run} =
@@ -13,6 +29,8 @@ Pass `:samples` and `:reducer` to `Aludel.Evals.execute_suite/4`:
 ```
 
 `samples` accepts integers from 1 through 20. The default is one sample, which preserves the standard single-attempt result shape.
+
+The dashboard's percentage is represented as a decimal rate in the API. For example, 80% becomes `{:minimum_pass_rate, 0.8}`.
 
 Sampling options also work through the supervised suite runner:
 
@@ -25,6 +43,25 @@ Sampling options also work through the supervised suite runner:
 ```
 
 Invalid options return `{:error, {:invalid_sampling, message}}` before a suite run is persisted or a model request is made.
+
+For Mix CLI execution, store the same settings in a versioned JSON or YAML suite manifest:
+
+```yaml
+schema_version: 1
+suite_id: SUITE_ID
+prompt_version_id: PROMPT_VERSION_ID
+provider_id: PROVIDER_ID
+sampling:
+  samples: 5
+  reducer: minimum_pass_rate
+  minimum_pass_rate: 0.8
+```
+
+```bash
+mix aludel.eval --file evals/support-answer.yaml
+```
+
+`Aludel.ExUnit` accepts the Elixir keyword options when gating a persisted suite.
 
 ## Choose a Reducer
 
@@ -44,6 +81,8 @@ Use `:all` for invariants that must never fail, `:majority` for a stable default
 ## Inspect the Result
 
 A sampled test case result retains its normal top-level output and assertion details while adding the complete attempt history and reduction evidence:
+
+The dashboard summarizes passed and failed attempts, the reducer, and the final pass rate. Expand that summary to see each attempt's pass state, score, and output. Exports, reporters, and API consumers receive the result map below:
 
 ```json
 {
