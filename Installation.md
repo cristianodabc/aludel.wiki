@@ -148,13 +148,17 @@ mix phx.server
 
 Access at `http://localhost:4000`.
 
-The standalone release supports optional HTTP Basic Authentication and read-only access:
+Production releases require HTTP Basic Authentication. Generate a strong password and optionally enable read-only access:
 
 ```bash
 export BASIC_AUTH_USER=admin
-export BASIC_AUTH_PASS=change-me
+export BASIC_AUTH_PASS="$(openssl rand -base64 32)"
 export READ_ONLY=true
 ```
+
+Production startup rejects missing, partial, or blank credentials. Local development remains unauthenticated and listens only on loopback. `READ_ONLY=true` keeps the dashboard visible while server-side authorization blocks mutations and model requests.
+
+Serve Basic Authentication over TLS. If a reverse proxy terminates TLS, preserve the `Authorization` header and keep the backend port private so clients cannot bypass the proxy.
 
 ## Docker Deployment
 
@@ -178,6 +182,8 @@ GOOGLE_API_KEY=...
 XAI_API_KEY=...
 GROQ_API_KEY=...
 OPENROUTER_API_KEY=...
+BASIC_AUTH_USER=admin
+BASIC_AUTH_PASS=use-a-strong-generated-password
 PHX_HOST=localhost
 ```
 

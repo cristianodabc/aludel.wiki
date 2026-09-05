@@ -81,7 +81,7 @@ defmodule MyApp.AludelResolver do
 end
 ```
 
-`:all` enables mutations. `:read_only` preserves inspection and navigation while disabling write actions. The refresh value is the polling interval in seconds for result views.
+`:all` enables mutations. `:read_only` preserves inspection and navigation while server-side authorization blocks mutations and model requests. The refresh value is the polling interval in seconds for result views.
 
 Use router pipelines and `:on_mount` for authentication. Resolve authorization again through the resolver rather than treating dashboard visibility as write permission.
 
@@ -96,15 +96,17 @@ aludel_dashboard "/team-b", as: :team_b_aludel, resolver: TeamB.Resolver
 
 ## Standalone Access
 
-The standalone release provides optional HTTP Basic Authentication and read-only mode:
+Production releases require HTTP Basic Authentication and optionally support read-only mode:
 
 ```bash
 export BASIC_AUTH_USER=admin
-export BASIC_AUTH_PASS=change-me
+export BASIC_AUTH_PASS="$(openssl rand -base64 32)"
 export READ_ONLY=true
 ```
 
-Set both Basic Authentication values to enable the challenge. `READ_ONLY=true` changes the standalone resolver to read-only access.
+Production startup rejects missing, partial, blank, or unsafe credentials. Local development remains unauthenticated and listens only on loopback. `READ_ONLY=true` changes the standalone resolver to read-only access, with mutation and model-request events denied on the server.
+
+Serve Basic Authentication over TLS. When a reverse proxy terminates TLS, preserve the `Authorization` header and keep the backend port private so requests cannot bypass the authentication boundary.
 
 ## Related Pages
 
