@@ -1,6 +1,14 @@
 Quality policies turn a suite run into an explicit quality gate. A policy can combine overall pass rate, metadata-group pass rate, evaluator score, total cost, and average latency without treating missing evidence as a normal quality failure.
 
-## Create a Policy Version
+## Create a Policy Version in the Dashboard
+
+Open a suite and choose **Manage policy**. The page starts with a valid overall-pass-rate policy when the suite has no versions. For an existing suite, it loads the active definition so it can be used as the basis for the next version.
+
+Edit the JSON and resolve every validation message before choosing **Create policy version**. The page lists versions newest first, keeps each definition expandable, and marks the version that future runs will use as active. Existing versions cannot be edited or deleted.
+
+Return to the suite to run the evaluation. The active-policy badge identifies the contract for the next run. Every historical result that used a policy displays its snapshotted version, aggregate status, and per-rule actual value and requirement.
+
+## Create a Policy Version with the Elixir API
 
 ```elixir
 {:ok, policy} =
@@ -134,6 +142,8 @@ mix aludel.eval \
 ```
 
 The JSON envelope includes `quality_policy` with the policy ID, version, aggregate status, and rule evidence. Suite-run downloads include the immutable definition and its result.
+
+Policy creation is available in the dashboard and Elixir API. The Mix CLI, ExUnit gates, reporters, and exports consume stored policy outcomes; they do not create policy versions.
 
 ## Related Pages
 

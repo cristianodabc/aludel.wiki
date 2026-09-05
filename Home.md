@@ -18,7 +18,7 @@ flowchart LR
 - Versioned prompt templates with `{{variable}}` interpolation
 - Repeatable evaluation suites with string, field, deep JSON, and model-based rubric assertions
 - Bounded repeated sampling with configurable pass reducers and complete attempt evidence
-- Immutable versioned quality policies for pass rate, evaluator score, cost, and latency gates
+- Validated quality-policy authoring, immutable version history, and per-rule run evidence for pass rate, evaluator score, cost, and latency gates
 - Native ExUnit assertions for generated output and persisted suite quality gates
 - Versioned JSON and YAML suite manifests for scripts and CI
 - Console, versioned JSON, JUnit XML, GitHub annotation, and custom evaluation reporters
@@ -51,7 +51,7 @@ flowchart LR
 - [Rubric Judges](./Rubric-Judges) - Score semantic quality with custom criteria and a separate judge provider
 - [Judge Catalog](./Judge-Catalog) - Versioned correctness, relevance, faithfulness, safety, refusal, PII, and hallucination templates
 - [Repeated Sampling](./Repeated-Sampling) - Reduce multiple model attempts into reliable suite decisions
-- [Quality Policies](./Quality-Policies) - Gate suites by quality, metadata groups, evaluator score, cost, and latency
+- [Quality Policies](./Quality-Policies) - Author, version, inspect, and automate quality, metadata-group, evaluator-score, cost, and latency gates
 - [ExUnit Evaluations](./ExUnit-Evaluations) - Assert inline output or execute and gate persisted suites from tests
 - [File-Based Suites](./File-Based-Suites) - Run persisted suites from versioned JSON or YAML manifests
 - [Evaluation Reporters](./Evaluation-Reporters) - Send one normalized result to local tools and CI systems
