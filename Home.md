@@ -57,7 +57,7 @@ flowchart LR
 - [Evaluation Reporters](./Evaluation-Reporters) - Send one normalized result to local tools and CI systems
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
 - [Red-Team Datasets](./Red-Team-Datasets) - Curated adversarial cases, category selection, judges, provenance, and deduplication
-- [Generated Red-Team Cases](./Generated-Red-Team-Cases) - Bounded generation, review records, budgets, partial failures, and checksums
+- [Generated Red-Team Cases](./Generated-Red-Team-Cases) - Bounded generation, explicit approval, atomic import, review records, budgets, and checksums
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
 - [Exports and CI](./Exports-and-CI) - JSON/CSV exports and `mix aludel.eval`
 - [Documents and Storage](./Documents-and-Storage) - File validation, conversion, local storage, S3, and GCS

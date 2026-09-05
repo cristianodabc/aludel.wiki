@@ -4,10 +4,10 @@ Aludel can use an existing provider to propose product-specific adversarial case
 
 | Interface | Generated-case workflow |
 |---|---|
-| Elixir API | Generate candidates and inspect partial failures, usage, and limits |
-| Dashboard | No generation form; manually authored cases use the normal dataset workflow |
-| Mix CLI | No generation command |
-| ExUnit | No generation helper; generated candidates are inert review values |
+| Elixir API | Generate, inspect, explicitly approve, and atomically import candidates |
+| Dashboard | No generation or import form; inspect and edit imported entries through the normal dataset workflow |
+| Mix CLI | No generation or import command; run a suite populated from imported entries with `mix aludel.eval` |
+| ExUnit | No generation or import helper; gate a persisted suite with `Aludel.ExUnit` after API import |
 
 ## Generate Candidates
 
@@ -69,8 +69,33 @@ Failures contain a category, stable type, and safe message. Raw provider errors 
 
 ## Review Boundary
 
-Generation deliberately stops after returning the review record. It does not create, update, delete, or execute dataset entries. Review the prompt, rationale, classification, recommended judge, failures, and recorded usage before manually authoring any evaluation case.
+Generation deliberately stops after returning the review record. It does not create, update, delete, or execute dataset entries. Review the prompt, rationale, classification, recommended judge, failures, and recorded usage before approving any candidate.
 
 Each candidate and the complete generation have checksums for stable review. The generation also records its provider and model, schema and prompt versions, timestamp, requested categories, observed requests, tokens and cost, applied limits, and a checksum of the target context.
 
-Manually accepted cases can use the normal [Datasets](./Datasets), [Evaluation Suites](./Evaluation-Suites), [Judge Catalog](./Judge-Catalog), [Quality Policies](./Quality-Policies), and [Exports and CI](./Exports-and-CI) workflows.
+## Approve and Import
+
+Pass the stable IDs of at least one explicitly approved candidate:
+
+```elixir
+approved_case_ids =
+  generation.cases
+  |> Enum.filter(&approved_by_reviewer?/1)
+  |> Enum.map(& &1.id)
+
+{:ok, %{created: created, skipped: skipped}} =
+  Aludel.RedTeam.import_generated(dataset, generation,
+    approved_case_ids: approved_case_ids,
+    variable: "input",
+    judge_provider_id: generator_provider.id,
+    judge_threshold: 80
+  )
+```
+
+The judge provider defaults to the provider used for generation. Each imported candidate receives its recommended built-in rubric judge. The threshold defaults to 80 and accepts values from 0 through 100.
+
+Before locking the dataset, Aludel revalidates the generation checksum, outcome accounting, and every candidate checksum. Approved IDs must be non-empty, unique, and present in that generation. Imported metadata records the generation status and failures, provider and model, observed usage, limits, target-context checksum, candidate rationale and classification, explicit review evidence, and import checksums. It does not copy the raw target context.
+
+The complete approved selection is written atomically in generation order. Repeating the exact import returns its entries in `skipped`. Changed content, provenance, review data, variable, or judge configuration under the same deduplication key causes a conflict and rolls back every new entry from that call.
+
+Imported cases use the normal [Datasets](./Datasets), [Evaluation Suites](./Evaluation-Suites), [Judge Catalog](./Judge-Catalog), [Quality Policies](./Quality-Policies), and [Exports and CI](./Exports-and-CI) workflows.
