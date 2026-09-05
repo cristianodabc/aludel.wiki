@@ -2,6 +2,10 @@ Aludel includes seven versioned rubric templates for common model-based evaluati
 
 ## Configure a Template
 
+In the dashboard, create a suite or edit a test case, add an assertion, choose **rubric judge**, keep **Built-in judge** selected, and choose one of the templates below. Select a configured judge provider and optionally set the threshold, reference answer, and grounding context.
+
+The dashboard stores the same assertion map used by the Mix CLI, ExUnit, file-based suites, and the Elixir API:
+
 ```json
 [
   {

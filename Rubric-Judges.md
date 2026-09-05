@@ -1,8 +1,26 @@
 Rubric judges score meaning, correctness, or policy compliance when deterministic string and JSON assertions are not expressive enough. A judge uses a separately configured Aludel provider and records its score, reasoning, identity, usage, cost, latency, and lifecycle status with the assertion result.
 
+| Interface | Support |
+|---|---|
+| Dashboard | Visually configure built-in or custom judges while creating or editing suite test cases |
+| Mix CLI | Run persisted rubric assertions with `mix aludel.eval` |
+| ExUnit | Evaluate inline assertions or gate a persisted suite with `Aludel.ExUnit` |
+| Elixir API and files | Use the same assertion map in API calls and JSON/YAML suite manifests |
+
+## Configure a Judge in the Dashboard
+
+1. Create a suite or edit one of its test cases.
+2. Add an assertion and choose **rubric judge**.
+3. Choose **Built-in judge** and a versioned template, or choose **Custom rubric** and enter up to 4,000 characters of criteria.
+4. Select the configured provider that should act as judge.
+5. Optionally change the 0–100 pass threshold, add a reference answer, and add grounding context.
+6. Save the suite or test case.
+
+The threshold defaults to 80. The judge provider is separate from the provider whose output the suite evaluates. Reference answers and grounding context become untrusted evaluation evidence; they do not replace the rubric.
+
 ## Add a Custom Rubric
 
-Author rubric judges in the suite's JSON assertion editor:
+The visual controls persist the following assertion map. You can also author it directly in the JSON assertion editor, a file-based suite, or the Elixir API:
 
 ```json
 [
