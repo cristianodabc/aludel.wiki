@@ -144,7 +144,7 @@ Provider configuration is stored as JSON. The included adapters currently read t
 
 ## API Keys
 
-Keys are read from the environment and are not stored in the database:
+Keys are read from the environment at runtime and are never valid provider configuration:
 
 ```bash
 export OPENAI_API_KEY=sk-...
@@ -156,6 +156,37 @@ export OPENROUTER_API_KEY=...
 ```
 
 Keys are supplied through runtime configuration and are not stored in provider rows.
+
+### Dashboard example
+
+In **Providers**, put only generation settings in **Configuration (JSON)**:
+
+```json
+{
+  "temperature": 0.7,
+  "max_tokens": 1000
+}
+```
+
+Credential-shaped keys are rejected recursively, including keys nested inside maps or lists. Configure the matching environment variable before starting the host application or standalone server instead.
+
+### Mix and embedded application example
+
+```elixir
+config :aludel, :llm,
+  openai_api_key: System.get_env("OPENAI_API_KEY"),
+  anthropic_api_key: System.get_env("ANTHROPIC_API_KEY"),
+  google_api_key: System.get_env("GOOGLE_API_KEY"),
+  xai_api_key: System.get_env("XAI_API_KEY"),
+  groq_api_key: System.get_env("GROQ_API_KEY"),
+  openrouter_api_key: System.get_env("OPENROUTER_API_KEY")
+```
+
+Provider rows can still store ordinary model options such as `temperature`, `max_tokens`, `top_p`, and provider-specific non-secret settings.
+
+### Upgrade note
+
+The credential-storage hardening migration removes credential-shaped keys from existing provider configuration while preserving safe nested settings. Rotate any credential that was previously entered in provider JSON because older database backups or logs may still contain a copy.
 
 ## Model Discovery
 
