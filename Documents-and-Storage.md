@@ -75,6 +75,29 @@ Standalone startup validates storage before the endpoint starts. Missing backend
 
 Changing `ALUDEL_STORAGE_BACKEND` does not move existing objects. Keep the former backend variables configured until its documents have been removed or migrated. The standalone release retains every completely configured backend so existing document rows can still be read and cleaned up.
 
+## Library API
+
+Embedded applications can use the storage facade directly after configuring an adapter:
+
+```elixir
+document_id = Ecto.UUID.generate()
+key = Aludel.Storage.storage_key(document_id, "customer brief.pdf")
+
+{:ok, ^key} =
+  Aludel.Storage.put(key, pdf_bytes, "application/pdf")
+
+{:ok, ^pdf_bytes} = Aludel.Storage.get(key)
+:ok = Aludel.Storage.delete(key)
+```
+
+Use a document row when Aludel should select the backend that originally owned the object:
+
+```elixir
+{:ok, bytes} = Aludel.Storage.read(test_case_document)
+```
+
+The persisted backend remains authoritative after an active-backend switch. Direct reads and deletes can make the same selection with `storage_backend: test_case_document.storage_backend`.
+
 ## PDF Conversion
 
 Anthropic supports native PDF input. Provider paths that require images use the document converter:

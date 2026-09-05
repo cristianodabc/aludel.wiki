@@ -71,6 +71,39 @@ end
 
 Only `output` is required. Optional fields are `input_tokens`, `output_tokens`, `latency_ms`, `cost_usd`, and `metadata`. Missing metrics render as `N/A`.
 
+## Direct Execution API
+
+Library callers can execute the same native or callback boundary without creating a run first:
+
+```elixir
+prompt_version = Aludel.Prompts.get_prompt_version!(prompt_version_id)
+provider = Aludel.Providers.get_provider!(provider_id)
+
+request = %{
+  kind: :run,
+  prompt_version: prompt_version,
+  provider: provider,
+  variables: %{"question" => "Which planet is known as the Red Planet?"},
+  messages: [],
+  documents: [],
+  metadata: %{trace_id: "eval-42"}
+}
+
+case Aludel.Execution.execute(request) do
+  {:ok, result} -> result.output
+  {:error, reason} -> {:error, reason}
+end
+```
+
+Use `Aludel.Execution.execute_with_artifacts/1` when an integration needs the normalized attempted input and bounded failure evidence even when execution fails:
+
+```elixir
+case Aludel.Execution.execute_with_artifacts(request) do
+  {:ok, result} -> {:ok, result}
+  {:error, reason, artifacts} -> {:error, reason, artifacts}
+end
+```
+
 ## Execution Artifacts
 
 Artifacts provide a stable, JSON-encodable trace of one execution step:

@@ -95,6 +95,17 @@ Aludel.Datasets.list_entries(dataset, metadata: %{"priority" => "smoke"})
 Aludel.Datasets.populate_suite(dataset, suite)
 ```
 
+Entries without an explicit position are appended under a dataset lock. Repeating `populate_suite/2` returns only newly copied entries because existing source links are skipped.
+
+Invalid or cross-dataset entry IDs return `nil` instead of raising:
+
+```elixir
+case Aludel.Datasets.get_entry(dataset, entry_id) do
+  nil -> :not_found
+  entry -> {:ok, entry}
+end
+```
+
 ## Related Pages
 
 - [Red-Team Datasets](./Red-Team-Datasets)
