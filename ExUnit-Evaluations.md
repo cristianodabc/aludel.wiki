@@ -31,7 +31,7 @@ test "returns the canonical city" do
 end
 ```
 
-Use any built-in metric: `contains`, `not_contains`, `regex`, `exact_match`, `json_field`, `json_deep_compare`, or `rubric_judge`. The normalized result remains available for additional application-specific checks.
+Use any built-in metric: `contains`, `not_contains`, resource-bounded `regex`, `exact_match`, `json_field`, `json_deep_compare`, or `rubric_judge`. The normalized result remains available for additional application-specific checks. See [Regex Assertions](./Regex-Assertions) for limits and examples across every interface.
 
 ## Assert Several Metrics
 

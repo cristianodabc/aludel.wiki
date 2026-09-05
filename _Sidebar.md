@@ -11,6 +11,7 @@
 - [Providers](./Providers)
 - [Runs and Execution](./Runs-and-Execution)
 - [Evaluation Suites](./Evaluation-Suites)
+- [Regex Assertions](./Regex-Assertions)
 - [Metric Context](./Metric-Context)
 - [Evaluator Execution Details](./Evaluator-Execution-Details)
 - [Rubric Judges](./Rubric-Judges)

@@ -43,7 +43,7 @@ Use the visual editor or raw JSON.
 ]
 ```
 
-`contains` and `not_contains` are substring checks. `regex` validates and executes the supplied pattern. `exact_match` compares the full output without normalization.
+`contains` and `not_contains` are substring checks. `regex` validates patterns before persistence and enforces size, matching-work, depth, and wall-clock limits during execution. See [Regex Assertions](./Regex-Assertions) for dashboard, CLI, API, ExUnit, and file-suite examples. `exact_match` compares the full output without normalization.
 
 Typed field assertions read dot-separated JSON paths:
 
