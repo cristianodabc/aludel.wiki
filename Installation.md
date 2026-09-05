@@ -174,7 +174,9 @@ cd aludel
 Create `.env` with the values expected by `docker-compose.yaml`:
 
 ```bash
-DATABASE_URL=postgres://postgres:postgres@db:5432/aludel_dash
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=use-a-strong-generated-password
+POSTGRES_DB=aludel_dash
 SECRET_KEY_BASE=your_secret_key_here
 OPENAI_API_KEY=sk-...
 ANTHROPIC_API_KEY=sk-ant-...
@@ -187,6 +189,8 @@ BASIC_AUTH_PASS=use-a-strong-generated-password
 PHX_HOST=localhost
 ```
 
+Generate the database password with `openssl rand -hex 32`. Compose rejects a missing or blank value. PostgreSQL is reachable only by services on the Compose network and does not publish a host port. Standalone deployments outside Compose can continue to configure `DATABASE_URL` instead.
+
 ### 3. Start Services
 
 ```bash
@@ -194,6 +198,12 @@ docker compose up -d
 ```
 
 This builds the standalone app image from `standalone/Dockerfile`, starts PostgreSQL, runs migrations, and launches the dashboard at `http://localhost:4000`.
+
+### Upgrading an existing Compose database
+
+PostgreSQL applies `POSTGRES_PASSWORD` only when creating a new data volume. Existing deployments must rotate the current database role password through their established database-administration and secret-management process before switching to this version, then set the same value as `POSTGRES_PASSWORD` in the new `.env`.
+
+Back up the database before the upgrade. Do not delete the `pgdata` volume because it contains the existing Aludel data.
 
 ## Environment Variables
 

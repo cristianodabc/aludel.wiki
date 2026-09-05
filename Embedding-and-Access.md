@@ -108,6 +108,8 @@ Production startup rejects missing, partial, blank, or unsafe credentials. Local
 
 Serve Basic Authentication over TLS. When a reverse proxy terminates TLS, preserve the `Authorization` header and keep the backend port private so requests cannot bypass the authentication boundary.
 
+Docker Compose also requires a generated database password and keeps PostgreSQL private to its internal network. See [Installation](./Installation#docker-deployment) for fresh-deployment and existing-volume upgrade steps.
+
 ## Related Pages
 
 - [Installation](./Installation)
