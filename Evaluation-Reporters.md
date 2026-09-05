@@ -1,5 +1,11 @@
 Aludel normalizes every completed suite run before rendering it. Local tools, CI systems, and custom integrations therefore see the same status, identifiers, aggregate metrics, quality-policy evidence, and case results without depending on persistence details.
 
+## Dashboard Workflow
+
+Open a suite result and choose **Reports**. Select console text, JSON v2, JUnit XML, or GitHub annotations to update the preview, then download the complete rendered report. The preview is limited to 100,000 characters; downloads are complete and use no-store response headers.
+
+Console and GitHub formats omit generated responses. JSON includes them in its stable result schema. JUnit excludes them by default and adds them only after **Include generated output** is explicitly enabled. The report page also links to the separate full suite-run export when persisted metadata, artifacts, retry details, and the policy definition are needed.
+
 ## Built-In Reporters
 
 | Reporter | Use |

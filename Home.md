@@ -21,7 +21,7 @@ flowchart LR
 - Validated quality-policy authoring, immutable version history, and per-rule run evidence for pass rate, evaluator score, cost, and latency gates
 - Native ExUnit assertions for generated output and persisted suite quality gates
 - Versioned JSON and YAML suite manifests for scripts and CI
-- Console, versioned JSON, JUnit XML, GitHub annotation, and custom evaluation reporters
+- Dashboard previews and downloads for console, versioned JSON, JUnit XML, and GitHub annotation reports, plus custom reporters through the API
 - Reusable single-turn and multi-turn datasets with provenance and metadata filters
 - Versioned curated red-team cases with deterministic canaries, optional judges, and idempotent dataset materialization
 - Bounded generated adversarial candidates with review records, partial-failure reporting, budgets, and checksums

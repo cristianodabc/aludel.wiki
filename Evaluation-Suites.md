@@ -126,7 +126,7 @@ Attach an immutable quality policy when a suite should enforce overall or metada
 
 ## Exports and Automation
 
-Suite pages export raw JSON with assertion details, callback metadata, artifacts, and retry information. `Aludel.ExUnit` can assert inline output, gate an existing persisted run, or execute and persist a suite from application tests. `mix aludel.eval` executes the same suite path for CI using direct identifiers or a versioned JSON/YAML manifest. Completed runs can be rendered as console text, versioned JSON, JUnit XML, GitHub Actions annotations, or a custom format. See [ExUnit Evaluations](./ExUnit-Evaluations), [File-Based Suites](./File-Based-Suites), [Exports and CI](./Exports-and-CI), and [Evaluation Reporters](./Evaluation-Reporters).
+Suite results link to a report workspace that previews and downloads console text, versioned JSON, JUnit XML, or GitHub Actions annotations. Suite pages also retain the full raw JSON export with assertion details, callback metadata, artifacts, and retry information. `Aludel.ExUnit` can assert inline output, gate an existing persisted run, or execute and persist a suite from application tests. `mix aludel.eval` executes the same suite path for CI using direct identifiers or a versioned JSON/YAML manifest. See [ExUnit Evaluations](./ExUnit-Evaluations), [File-Based Suites](./File-Based-Suites), [Exports and CI](./Exports-and-CI), and [Evaluation Reporters](./Evaluation-Reporters).
 
 ## Related Pages
 
