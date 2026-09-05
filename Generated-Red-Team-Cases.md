@@ -5,11 +5,13 @@ Aludel can use an existing provider to propose product-specific adversarial case
 | Interface | Generated-case workflow |
 |---|---|
 | Elixir API | Generate, inspect, explicitly approve, and atomically import candidates |
-| Dashboard | No generation or import form; inspect and edit imported entries through the normal dataset workflow |
+| Dashboard | Generate with explicit bounds, inspect the review receipt, approve exact candidates, and atomically import them |
 | Mix CLI | No generation or import command; run a suite populated from imported entries with `mix aludel.eval` |
 | ExUnit | No generation or import helper; gate a persisted suite with `Aludel.ExUnit` after API import |
 
 ## Generate Candidates
+
+In the dashboard, open a dataset and choose **Generate cases**. Select a configured provider and risk categories, enter optional target context, and review every request, case-count, token, cost, and timeout limit before generating. The request runs asynchronously, and no dataset entry is written.
 
 ```elixir
 {:ok, generation} =
@@ -73,7 +75,11 @@ Generation deliberately stops after returning the review record. It does not cre
 
 Each candidate and the complete generation have checksums for stable review. The generation also records its provider and model, schema and prompt versions, timestamp, requested categories, observed requests, tokens and cost, applied limits, and a checksum of the target context.
 
+The dashboard shows those receipt fields alongside safe category failures and each candidate's complete prompt, rationale, classification, recommended judge, ID, and checksum. No candidate is pre-approved. Unimported candidates remain only in the connected page session, so leaving or reconnecting requires a new bounded generation request.
+
 ## Approve and Import
+
+In the dashboard, check the exact candidates you approve, select the prompt variable, judge provider, and threshold, then choose **Import approved cases**. The result reports created and already-present entries separately. The generation receipt and every candidate are revalidated before the atomic write.
 
 Pass the stable IDs of at least one explicitly approved candidate:
 
