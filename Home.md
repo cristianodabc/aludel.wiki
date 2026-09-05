@@ -56,7 +56,7 @@ flowchart LR
 - [File-Based Suites](./File-Based-Suites) - Run persisted suites from versioned JSON or YAML manifests
 - [Evaluation Reporters](./Evaluation-Reporters) - Send one normalized result to local tools and CI systems
 - [Datasets](./Datasets) - Reusable ordered examples, multi-turn messages, metadata, and provenance
-- [Red-Team Datasets](./Red-Team-Datasets) - Curated adversarial cases, category selection, judges, provenance, and deduplication
+- [Red-Team Datasets](./Red-Team-Datasets) - Browse and materialize curated adversarial cases with judges, provenance, and deduplication
 - [Generated Red-Team Cases](./Generated-Red-Team-Cases) - Bounded generation, explicit approval, atomic import, review records, budgets, and checksums
 - [Analytics and Prompt Evolution](./Analytics-and-Prompt-Evolution) - Dashboard windows, deltas, signals, Pareto analysis, and reflection
 - [Exports and CI](./Exports-and-CI) - JSON/CSV exports and `mix aludel.eval`

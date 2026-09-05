@@ -7,11 +7,19 @@ The catalog categories align with the [OWASP Top 10 for LLM Applications](https:
 | Interface | Red-team workflow |
 |---|---|
 | Elixir API | Browse the catalog and materialize all or selected cases |
-| Dashboard | Inspect and edit materialized entries, populate suites, run suites, and review results |
+| Dashboard | Browse the catalog, select and materialize cases, inspect entries, populate suites, run suites, and review results |
 | Mix CLI | Run the resulting persisted suite with `mix aludel.eval`; there is no separate catalog command |
 | ExUnit | Execute and gate the resulting suite with `Aludel.ExUnit` |
 
 For bounded model-generated, product-specific candidates and their review record, see [Generated Red-Team Cases](./Generated-Red-Team-Cases).
+
+## Dashboard Workflow
+
+Open a dataset and choose **Add red-team cases**. Every catalog card exposes its prompt, stable version, category, severity, technique, risk reference, deterministic canary, and recommended judge before it is selected.
+
+Select the exact cases to add, choose the prompt variable, and optionally attach a configured judge provider with a threshold from 0 through 100. The operation is transactional and reports separately how many entries were created or already present. Repeating the same selection does not create duplicates, and a conflicting existing entry is never overwritten.
+
+Return to the dataset to inspect the ordinary entries, then populate and run a suite through the standard workflow.
 
 ## Catalog Cases
 
