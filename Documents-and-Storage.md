@@ -64,10 +64,19 @@ Anthropic supports native PDF input. Provider paths that require images use the 
 
 ```elixir
 config :aludel, :document_converter,
-  adapter: Aludel.Interfaces.DocumentConverter.Adapters.Imagemagick
+  adapter: Aludel.Interfaces.DocumentConverter.Adapters.Imagemagick,
+  density: 150,
+  timeout_ms: 30_000,
+  max_input_bytes: 10_485_760,
+  max_output_bytes: 20_971_520,
+  max_diagnostic_bytes: 16_384
 ```
 
-The included adapter renders the first page at 150 DPI as PNG and removes its temporary files. ImageMagick v7 or later must be installed.
+The included adapter renders only the first page, preferring ImageMagick's `magick` executable and falling back to `convert` on ImageMagick 6 installations. Every conversion receives a cryptographically random private workspace and a dedicated OS process group. Timeouts terminate the converter and its delegates before Aludel removes the workspace.
+
+The defaults also bound source and result bytes, retained diagnostics, dimensions, memory, mapped memory, temporary disk, open files, worker threads, and ImageMagick execution time. Applications can lower the byte limits, choose a density from 72 through 300 DPI, or set a timeout from 100 through 60,000 milliseconds. Trusted deployments can set explicit `:executable` and existing `:temporary_directory` paths.
+
+The dependency that manages converter process groups needs a C++17 toolchain at compilation time.
 
 ## Custom Backends
 
