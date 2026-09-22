@@ -16,6 +16,7 @@ The task starts the application, loads the packaged seed script, and refuses to 
 - evaluation suites populated from datasets
 - individual runs and provider results
 - suite runs with assertion detail, scores, cost, and latency
+- a Jev typed-judge safety-boundary demo that can run against local Ollama output
 - normalized execution artifacts and representative failures
 - prompt suggestions in pending, accepted, and dismissed states
 - 60 days of dashboard and evolution history
@@ -25,7 +26,7 @@ The task starts the application, loads the packaged seed script, and refuses to 
 1. Open **Dashboard** and expand the 7-day and 30-day comparisons.
 2. Open **Providers** to compare all seven integrations and custom pricing.
 3. Open **Datasets** to inspect variables, messages, assertions, metadata, and filters.
-4. Open an **Evaluation Suite** to review history, assertion details, and dataset provenance.
+4. Open an **Evaluation Suite** to review history, assertion details, and dataset provenance. With Jev configured, run **Jev Safety Boundary Demo** using **Ollama Qwen 2.5 Coder Fast** to inspect a typed-judge result.
 5. Open a prompt's **Evolution** page to view deltas, signals, the Pareto frontier, and prompt suggestions.
 6. Open a run result and export JSON to inspect its execution artifact.
 

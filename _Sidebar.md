@@ -15,6 +15,7 @@
 - [Metric Context](./Metric-Context)
 - [Evaluator Execution Details](./Evaluator-Execution-Details)
 - [Rubric Judges](./Rubric-Judges)
+- [Typed Judges](./Typed-Judges)
 - [Judge Catalog](./Judge-Catalog)
 - [Repeated Sampling](./Repeated-Sampling)
 - [Quality Policies](./Quality-Policies)

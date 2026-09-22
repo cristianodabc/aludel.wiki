@@ -121,6 +121,7 @@ See [Judge Catalog](./Judge-Catalog) for all templates and examples.
 
 ## Related Pages
 
+- [Typed Judges](./Typed-Judges)
 - [Judge Catalog](./Judge-Catalog)
 - [Metric Context](./Metric-Context)
 - [Evaluator Execution Details](./Evaluator-Execution-Details)
